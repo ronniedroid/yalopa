@@ -65,25 +65,6 @@ export function buildRound(quiz: Pick<Quiz, 'questions'>, s: Pick<Settings, 'top
   return shuffle(p, rand).slice(0, n).map((q) => shuffleOptions(q, rand));
 }
 
-/** Class-quiz settings travel in the QR code's URL: ?class=1&topic=…&n=…&t=… */
-export function encodeClassQuiz(s: Settings): string {
-  const p = new URLSearchParams({ class: '1', topic: s.topic, n: String(s.count), t: String(s.timer) });
-  return p.toString();
-}
-
-/** Read class-quiz settings from a URL query. Returns null when the URL is not a class quiz or is invalid for this quiz. */
-export function decodeClassQuiz(search: string, quiz: Pick<Quiz, 'topics'>): Settings | null {
-  const p = new URLSearchParams(search);
-  if (p.get('class') !== '1') return null;
-  const topic = p.get('topic') ?? ALL;
-  const count = Number(p.get('n') ?? 0);
-  const timer = Number(p.get('t') ?? 0);
-  if (topic !== ALL && !(topic in quiz.topics)) return null;
-  if (!Number.isInteger(count) || count < 0 || count > 500) return null;
-  if (!Number.isInteger(timer) || timer < 0 || timer > 600) return null;
-  return { topic, count, timer };
-}
-
 export interface SoloLogEntry {
   /** Index of the chosen option, or -1 when time ran out. */
   picked: number;

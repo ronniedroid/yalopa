@@ -1,4 +1,7 @@
-import { renderSVG } from 'uqr';
+/**
+ * Review page (teacher: team game, start a class quiz) and practice page (student, offline).
+ * Class quizzes themselves run on the server: see join.ts and dashboard.ts.
+ */
 import type { Quiz } from '../lib/schema';
 import {
   ALL,
@@ -8,18 +11,14 @@ import {
   TIMER_CHOICES,
   buildRound,
   countChoices,
-  decodeClassQuiz,
-  encodeClassQuiz,
   pool,
   soloScore,
   type RoundQuestion,
   type Settings,
   type SoloLogEntry,
 } from '../lib/game';
+import { HttpError, READY_DELAY_MS, api, copyFrom, esc, missedHTML, optionsHTML, questionHTML, showQR, store } from './ui';
 
-const SHAPES = ['▲', '◆', '●', '■', '★', '⬟'];
-/** Clicks this soon after a question appears are ignored (stops a double tap answering the next question). */
-const READY_DELAY_MS = 300;
 /** In quiz mode, how long the chosen answer stays highlighted before the next question. */
 const ADVANCE_DELAY_MS = 450;
 /** Saved games older than this are thrown away. */
@@ -50,42 +49,12 @@ interface TeamGame extends Common {
 }
 interface SoloGame extends Common {
   kind: 'solo';
-  /** Class quiz (from a QR code): settings locked, explanations at the end, no replay. */
-  cls: boolean;
   /** Show the explanation after every answer. */
   review: boolean;
   name: string;
   log: SoloLogEntry[];
 }
 type Game = TeamGame | SoloGame;
-
-const esc = (s: unknown) =>
-  String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);
-
-const store = {
-  get(key: string): any {
-    try {
-      const raw = localStorage.getItem(key);
-      return raw ? JSON.parse(raw) : null;
-    } catch {
-      return null;
-    }
-  },
-  set(key: string, value: unknown) {
-    try {
-      localStorage.setItem(key, JSON.stringify(value));
-    } catch {
-      /* storage full or blocked: the game still works, it just won't survive a refresh */
-    }
-  },
-  del(key: string) {
-    try {
-      localStorage.removeItem(key);
-    } catch {
-      /* ignore */
-    }
-  },
-};
 
 export function mount() {
   const app = document.getElementById('app')!;
@@ -95,8 +64,6 @@ export function mount() {
   const prefsKey = 'rg:prefs';
   const teamKey = `rg:${id}:team`;
   const practiceKey = `rg:${id}:practice`;
-  const classSettings = view === 'play' ? decodeClassQuiz(location.search, quiz) : null;
-  const classKey = classSettings ? `rg:${id}:class:${encodeClassQuiz(classSettings)}` : '';
 
   let G: Game | null = null;
   let gameKey = '';
@@ -122,15 +89,9 @@ export function mount() {
 
   // ---------- small helpers ----------
   const $ = <T extends HTMLElement>(sel: string) => app.querySelector<T>(sel);
-  const topicLabel = (t: string) => (t === ALL ? 'All topics' : quiz.topics[t] ?? t);
-  const playUrl = (query = '') => `${location.origin}/${id}/play/${query ? `?${query}` : ''}`;
+  const playUrl = () => `${location.origin}/${id}/play/`;
   const header = (back: boolean) =>
     `${back ? '<a class="back" href="/">← All reviews</a>' : ''}<h1>${esc(quiz.title)}</h1>${quiz.subtitle ? `<p class="mut">${esc(quiz.subtitle)}</p>` : ''}`;
-  const describe = (s: Settings) => {
-    const size = pool(quiz, s.topic).length;
-    const n = s.count > 0 ? Math.min(s.count, size) : size;
-    return `${n} questions · ${s.timer ? `${s.timer} seconds each` : 'no time limit'} · ${esc(topicLabel(s.topic))}`;
-  };
 
   // ---------- settings form ----------
   const hasTopics = Object.keys(quiz.topics).length > 0;
@@ -175,9 +136,9 @@ export function mount() {
     app.innerHTML = `${header(true)}${resume}
       <div class="row">
         <div class="card"><h2>Team game</h2><p>One screen for the whole class. Teams take turns; a wrong answer can be stolen by the next team.</p><button data-act="team-setup">Set up teams</button></div>
-        <div class="card"><h2>Class quiz</h2><p>Students scan a QR code and answer on their own phones. Each phone gets the questions and choices in a different order.</p><button data-act="class-setup">Set up quiz</button></div>
+        <div class="card"><h2>Class quiz</h2><p>Students join with a code or QR code and answer on their own phones. You watch the results come in.</p><button data-act="class-setup">Set up quiz</button></div>
       </div>
-      <div class="card"><h2>Practice at home</h2><p>Share this link. Students play alone and see an explanation after every answer.</p>
+      <div class="card"><h2>Practice at home</h2><p>Share this link. Students play alone and see an explanation after every answer. Nothing is saved.</p>
         <div class="copy"><input id="practice-link" readonly value="${esc(link)}"><button class="alt" data-act="copy" data-target="#practice-link">Copy</button><button class="alt" data-act="qr" data-url="${esc(link)}" data-title="Practice at home">QR</button></div></div>`;
   }
 
@@ -191,8 +152,27 @@ export function mount() {
 
   function classSetup() {
     app.innerHTML = `${header(false)}<h2>Class quiz</h2><div class="card"><div class="row">${settingsFields()}</div>
-      <p class="mut">Explanations are shown at the end of the quiz.</p>
-      <button data-act="class-qr">Show QR code</button> <button class="alt" data-act="home">Back</button></div>`;
+      <p class="mut">Each student gets the questions and choices in a different order. Explanations are shown at the end.</p>
+      <p id="class-error" class="badc" role="alert" hidden></p>
+      <button data-act="class-start">Start class quiz</button> <button class="alt" data-act="home">Back</button></div>`;
+  }
+
+  async function startClassQuiz(button: HTMLButtonElement) {
+    const s = readSettings();
+    const error = $('#class-error')!;
+    button.disabled = true;
+    try {
+      const { code } = await api<{ code: string }>('POST', '/api/teacher/sessions', { quizId: id, ...s });
+      location.href = `/teacher/session/?code=${encodeURIComponent(code)}`;
+    } catch (e) {
+      if (e instanceof HttpError && e.status === 401) {
+        location.href = `/teacher/?next=${encodeURIComponent(location.pathname)}`;
+        return;
+      }
+      error.textContent = e instanceof HttpError ? e.message : 'Could not reach the server. Check the connection and try again.';
+      error.hidden = false;
+      button.disabled = false;
+    }
   }
 
   function startTeam() {
@@ -217,22 +197,9 @@ export function mount() {
     render();
   }
 
-  // ---------- views: student ----------
+  // ---------- views: student practice ----------
   function playHome(): void {
     stop();
-    if (classSettings) {
-      const saved = load(classKey, 'solo');
-      if (saved) {
-        G = saved;
-        gameKey = classKey;
-        return render();
-      }
-      app.innerHTML = `${header(false)}<div class="card"><h2>Class quiz</h2><p>${describe(classSettings)}</p>
-        <label>Your name<input id="name" autocomplete="name" maxlength="40" required></label>
-        <p id="name-error" class="badc" hidden>Type your name so your teacher knows whose result it is.</p>
-        <button data-act="class-start">Start</button></div>`;
-      return;
-    }
     const saved = load(practiceKey, 'solo');
     const resume =
       saved && saved.phase !== 'done'
@@ -245,22 +212,14 @@ export function mount() {
       <button data-act="practice-start">Start</button></div>`;
   }
 
-  function startSolo(cls: boolean) {
-    const nameInput = $<HTMLInputElement>('#name')!;
-    const name = nameInput.value.trim();
-    if (cls && !name) {
-      $('#name-error')!.hidden = false;
-      nameInput.focus();
-      return;
-    }
-    const s = cls ? classSettings! : readSettings();
-    gameKey = cls ? classKey : practiceKey;
+  function startPractice() {
+    const s = readSettings();
+    gameKey = practiceKey;
     G = {
       v: 1,
       kind: 'solo',
-      cls,
-      review: !cls && $<HTMLSelectElement>('#mode')!.value === 'review',
-      name: name || 'Player',
+      review: $<HTMLSelectElement>('#mode')!.value === 'review',
+      name: $<HTMLInputElement>('#name')!.value.trim() || 'Player',
       qs: buildRound(quiz, s),
       i: 0,
       timer: s.timer,
@@ -287,22 +246,16 @@ export function mount() {
             .join('')}</div><p>${fb ? '' : g.steal ? `🔁 Steal chance for <b>${esc(g.teams[g.turn]!.n)}</b> (${STEAL_POINTS} points)` : `🎯 <b>${esc(g.teams[g.turn]!.n)}</b> to answer (${TEAM_POINTS} points)`}</p>`
         : `<div class="mut">Score <b>${soloScore(g.log)}</b></div>`;
     const timer = g.timer && !fb ? `<div class="bar" id="bar"><i></i></div><div class="mut time" id="left"></div>` : '';
-    const opts = q.options
-      .map((o, k) => {
-        let cls = '';
-        if (fb) cls = k === q.answer ? ' right' : k === fb.picked ? ' wrong' : ' dim';
-        else if (g.kind === 'team' && g.dimmed.includes(k)) cls = ' dim';
-        const off = fb || cls ? ' disabled' : '';
-        return `<button class="opt c${k}${cls}" data-act="pick" data-k="${k}"${off}><b>${SHAPES[k]}</b> ${esc(o)}</button>`;
-      })
-      .join('');
+    const optionClass = (k: number) => {
+      if (fb) return k === q.answer ? ' right' : k === fb.picked ? ' wrong' : ' dim';
+      return g.kind === 'team' && g.dimmed.includes(k) ? ' dim' : '';
+    };
     const feedback = fb
       ? `<div class="card"><h2>${fb.msg}</h2><p>${esc(q.explain)}</p><button data-act="next" id="next">${g.i + 1 < g.qs.length ? 'Next question' : 'See results'}</button></div>`
       : '';
-    const quit = g.kind === 'team' || !g.cls ? `<button class="alt" data-act="quit">${g.kind === 'team' ? 'End game' : 'Quit'}</button>` : '';
-    app.innerHTML = `<div class="mut">Question ${g.i + 1} of ${g.qs.length}</div>${top}${timer}
-      <div class="q">${esc(q.q)}</div>${q.code ? `<pre class="code">${esc(q.code)}</pre>` : ''}
-      <div class="opts">${opts}</div><div id="fb">${feedback}</div><p>${quit}</p>`;
+    app.innerHTML = `<div class="mut">Question ${g.i + 1} of ${g.qs.length}</div>${top}${timer}${questionHTML(q)}
+      <div class="opts">${optionsHTML(q.options, optionClass, (k) => !!fb || optionClass(k) !== '')}</div><div id="fb">${feedback}</div>
+      <p><button class="alt" data-act="quit">${g.kind === 'team' ? 'End game' : 'Quit'}</button></p>`;
     readyAt = performance.now() + READY_DELAY_MS;
     if (fb) $<HTMLButtonElement>('#next')?.focus();
     else startTimer();
@@ -409,58 +362,14 @@ export function mount() {
 
   function soloEnd(g: SoloGame) {
     const correct = g.log.filter((x) => x.ok).length;
-    const n = g.qs.length;
-    const score = soloScore(g.log);
-    const date = new Date(typeof (g as any).savedAt === 'number' ? (g as any).savedAt : Date.now()).toLocaleDateString();
-    const code = `${quiz.title} | ${g.name} | ${score} pts | ${correct}/${n} correct | ${date}`;
     const missed = g.qs
       .map((q, i) => ({ q, e: g.log[i] }))
       .filter((x) => x.e && !x.e.ok)
-      .map(
-        ({ q, e }) => `<div class="card"><b>${esc(q.q)}</b>${q.code ? `<pre class="code">${esc(q.code)}</pre>` : ''}
-          ${e!.picked >= 0 ? `<p class="badc">✘ ${esc(q.options[e!.picked])}</p>` : '<p class="badc">⏱ Time ran out</p>'}
-          <p class="good">✔ ${esc(q.options[q.answer])}</p><p class="mut">${esc(q.explain)}</p></div>`,
-      )
+      .map(({ q, e }) => missedHTML(q, e!.picked))
       .join('');
-    app.innerHTML = `<h1>🏁 Well done, ${esc(g.name)}!</h1><div class="card"><h2>${score} points</h2><p>${correct} of ${n} correct</p>
-      <p class="mut">Result code (show your teacher):</p>
-      <div class="copy"><input id="result" readonly value="${esc(code)}"><button class="alt" data-act="copy" data-target="#result">Copy</button></div></div>
+    app.innerHTML = `<h1>🏁 Well done, ${esc(g.name)}!</h1><div class="card"><h2>${soloScore(g.log)} points</h2><p>${correct} of ${g.qs.length} correct</p></div>
       <h2>${missed ? 'Review these' : 'Perfect round! 🎉'}</h2>${missed}
-      ${g.cls ? '' : '<button data-act="again">Play again</button>'}`;
-  }
-
-  // ---------- QR overlay ----------
-  function showQR(url: string, title: string, detail = '') {
-    closeQR();
-    const box = document.createElement('div');
-    box.className = 'qr';
-    box.id = 'qr';
-    box.setAttribute('role', 'dialog');
-    box.setAttribute('aria-label', title);
-    const local = /^(localhost|127\.|\[::1\])/.test(location.hostname)
-      ? '<p class="badc">This is a local address: phones cannot open it. Use the deployed site in class.</p>'
-      : '';
-    box.innerHTML = `<h1>${esc(title)}</h1>${detail ? `<p>${detail}</p>` : ''}<div class="code-box">${renderSVG(url, { border: 1 })}</div>
-      <div class="url">${esc(url.replace(/^https?:\/\//, ''))}</div>${local}<button data-act="close-qr">Close</button>`;
-    box.addEventListener('click', (e) => {
-      if ((e.target as Element).closest('[data-act="close-qr"]')) closeQR();
-    });
-    document.body.append(box);
-    box.querySelector<HTMLButtonElement>('button')!.focus();
-  }
-  function closeQR() {
-    document.getElementById('qr')?.remove();
-  }
-
-  async function copy(target: string, button: HTMLElement) {
-    const input = document.querySelector<HTMLInputElement>(target);
-    if (!input) return;
-    try {
-      await navigator.clipboard.writeText(input.value);
-      button.textContent = 'Copied';
-    } catch {
-      input.select();
-    }
+      <button data-act="again">Play again</button>`;
   }
 
   // ---------- events ----------
@@ -496,18 +405,14 @@ export function mount() {
         return teamSetup();
       case 'class-setup':
         return classSetup();
-      case 'class-qr': {
-        const s = readSettings();
-        return showQR(playUrl(encodeClassQuiz(s)), 'Scan to join the quiz', describe(s));
-      }
+      case 'class-start':
+        return void startClassQuiz(el as HTMLButtonElement);
       case 'qr':
         return showQR(el.dataset.url!, el.dataset.title ?? '');
       case 'copy':
-        return void copy(el.dataset.target!, el);
-      case 'class-start':
-        return startSolo(true);
+        return void copyFrom(el.dataset.target!, el);
       case 'practice-start':
-        return startSolo(false);
+        return startPractice();
       case 'resume-practice':
         G = load(practiceKey, 'solo');
         gameKey = practiceKey;
@@ -530,7 +435,6 @@ export function mount() {
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') return closeQR();
     if (!G || document.getElementById('qr') || e.target !== document.body) return;
     if (G.phase === 'question' && /^[1-6]$/.test(e.key)) {
       const k = Number(e.key) - 1;

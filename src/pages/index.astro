@@ -8,6 +8,7 @@ const courses = [...new Set(quizzes.map((q) => q.data.course))];
 <Base title="Review games">
   <h1>Review games</h1>
   <p class="mut">Choose a review to play as a team game, start a class quiz, or share for practice at home.</p>
+  <p class="row actions"><a class="button" href="/join/">Join a class quiz</a><a class="button alt" href="/teacher/">Teacher</a></p>
   {courses.map((course) => (
     <section>
       <h2>{course}</h2>

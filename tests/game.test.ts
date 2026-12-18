@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  ALL, SOLO_POINTS, buildRound, countChoices, decodeClassQuiz, encodeClassQuiz, pool, shuffle, shuffleOptions, soloScore,
+  ALL, SOLO_POINTS, buildRound, countChoices, pool, shuffle, shuffleOptions, soloScore,
 } from '../src/lib/game';
 import type { Question } from '../src/lib/schema';
 
@@ -94,21 +94,6 @@ describe('countChoices', () => {
     expect(countChoices(12)).toEqual([10, 0]);
     expect(countChoices(20)).toEqual([10, 15, 0]);
     expect(countChoices(51)).toEqual([10, 15, 20, 0]);
-  });
-});
-
-describe('class quiz URL', () => {
-  it('round-trips settings', () => {
-    const s = { topic: 'two', count: 15, timer: 20 };
-    expect(decodeClassQuiz(`?${encodeClassQuiz(s)}`, quiz)).toEqual(s);
-  });
-  it('is null for a practice link', () => {
-    expect(decodeClassQuiz('', quiz)).toBeNull();
-  });
-  it('rejects unknown topics and bad numbers', () => {
-    expect(decodeClassQuiz('?class=1&topic=nope&n=10&t=0', quiz)).toBeNull();
-    expect(decodeClassQuiz('?class=1&topic=all&n=-1&t=0', quiz)).toBeNull();
-    expect(decodeClassQuiz('?class=1&topic=all&n=10&t=abc', quiz)).toBeNull();
   });
 });
 

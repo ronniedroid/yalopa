@@ -4,8 +4,10 @@ import '../styles/global.css';
 interface Props {
   title: string;
   description?: string;
+  /** Keep the page out of search engines (teacher and join pages). */
+  noindex?: boolean;
 }
-const { title, description = 'Review games and quizzes' } = Astro.props;
+const { title, description = 'Review games and quizzes', noindex = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -13,6 +15,7 @@ const { title, description = 'Review games and quizzes' } = Astro.props;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <title>{title}</title>
   </head>
   <body>

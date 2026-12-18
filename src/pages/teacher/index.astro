@@ -1,0 +1,13 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="Teacher" noindex>
+  <div id="app">
+    <h1>Teacher</h1>
+    <noscript><p>This page needs JavaScript.</p></noscript>
+  </div>
+  <script>
+    import { mountTeacher } from '../../scripts/teacher';
+    mountTeacher();
+  </script>
+</Base>

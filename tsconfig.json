@@ -1,5 +1,7 @@
 {
+  // Pages and browser scripts. Worker code is checked by tsconfig.worker.json,
+  // because the Workers runtime types clash with the browser's DOM types.
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist", "legacy", "node_modules"]
+  "exclude": ["dist", "legacy", "node_modules", "src/server", "src/worker.ts", "src/pages/api", "tests/server", "cloudflare.config.ts"]
 }

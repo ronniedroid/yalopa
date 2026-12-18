@@ -1,0 +1,95 @@
+REVIEW GAMES: PHASE 2 SUMMARY (2026-12-18)
+==========================================
+
+Phase 2 is built and every check passes: type checks, 55 unit tests, and 31
+browser and API tests. It isn't deployed or committed yet.
+
+
+HOW A CLASS QUIZ WORKS NOW
+--------------------------
+1. On a review page, choose Class quiz -> Start class quiz. You log in with the
+   teacher password the first time.
+2. The dashboard shows a large join code (e.g. N4F7) and a QR code. Students
+   scan it, or go to <your site>/join and type the code, then their name.
+3. Each student gets their own order of questions and choices, one question at
+   a time, at their own pace. The correct answers never reach the phones: the
+   server marks every answer and enforces the timer.
+4. The dashboard refreshes every 3 seconds. It shows who joined, each student's
+   progress and score, and the questions sorted hardest first.
+5. You can end the quiz, download a CSV for your gradebook, or delete the quiz.
+   Two buttons handle phone problems:
+   - "Let rejoin" lets a student continue on another phone. Without it, a name
+     that's already in the quiz is refused, so nobody can answer as someone
+     else.
+   - "Remove" takes out a joke name.
+6. A daily job deletes results older than 30 days. Practice at home stays
+   offline and anonymous.
+
+
+A CHANGE FROM THE PLAN: PASSWORD INSTEAD OF CLOUDFLARE ACCESS
+-------------------------------------------------------------
+On a workers.dev address, Access can only protect the whole site, which would
+lock students out too. So teacher login is a password stored as a Cloudflare
+secret, with a signed, HttpOnly session cookie and a limit of 10 login attempts
+a minute. If you later move to your own domain, Access can protect just the
+teacher pages.
+
+
+HOW IT WAS CHECKED
+------------------
+- The server tests cover:
+  - the teacher login
+  - refusing requests from other sites
+  - answers never being sent to phones
+  - only the first answer to a question counting
+  - late answers counting as wrong
+  - the quiz ending
+  - CSV export, including names that would otherwise run as spreadsheet
+    formulas
+  - deleting a quiz
+- A browser test plays a whole class quiz. The teacher logs in and starts the
+  quiz, two students join (one picks a name that's already taken), a phone
+  refreshes mid-quiz, the dashboard updates, and the teacher ends the quiz.
+- The 30-day cleanup is tested by simulating a run 29 and then 31 days later.
+- I broke two safeguards on purpose (sending the correct answer to the phone,
+  accepting late answers) and confirmed the tests fail.
+
+Bugs the tests found along the way:
+- When joining failed (for example, a taken name), the form cleared what the
+  student had typed.
+- The adapter was set up to create two Cloudflare services we don't use (a KV
+  store and Cloudflare Images). Both are switched off.
+
+
+WHAT I COULDN'T TEST
+--------------------
+I haven't deployed to Cloudflare; that needs your account. A dry run builds
+cleanly and lists only the database, the login limiter and the static files.
+The steps are in the README:
+
+  1. npx cf auth login
+  2. npm run deploy -- --provision
+  3. Paste the new database ID into cloudflare.config.ts, then
+     npx cf d1 migrations apply <id>
+  4. npx cf workers secrets update TEACHER_PASSWORD --worker review-games
+     (12+ characters)
+
+Steps 2 and 3 are the ones I'm least sure of, because they follow Cloudflare's
+new cf CLI docs and I couldn't run them for real.
+
+
+TOOLING CHANGES
+---------------
+- The Cloudflare setup moved from wrangler.jsonc to cloudflare.config.ts and
+  the cf CLI, which this Astro adapter version requires. Wrangler is no longer
+  used.
+- .dev.vars.test is committed with a test-only password; local and production
+  passwords are never committed.
+
+
+OPEN QUESTIONS
+--------------
+- On a True/False question, after the first team answers wrongly, the stealing
+  team only has the right answer left (this is how the original game worked
+  too). Should steals be skipped on True/False questions?
+- Phase 2 is not committed yet. Commit it?

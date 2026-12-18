@@ -8,15 +8,17 @@ export default defineConfig({
   reporter: process.env.CI ? 'github' : 'list',
   use: { baseURL: `http://localhost:${port}`, trace: 'retain-on-failure' },
   projects: [
-    { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
-    { name: 'phone', use: { ...devices['Pixel 7'] } },
+    { name: 'desktop', use: { ...devices['Desktop Chrome'] }, testIgnore: /cleanup\.spec/ },
+    { name: 'phone', use: { ...devices['Pixel 7'] }, testIgnore: /cleanup\.spec/ },
+    // Deletes every class quiz in the local database, so it runs last, on its own.
+    { name: 'cleanup', testMatch: /cleanup\.spec/, dependencies: ['desktop', 'phone'] },
   ],
-  // Serves the built site with the same runtime Cloudflare uses.
+  // Builds in "test" mode (local database, test password from .dev.vars.test) and serves it
+  // with the same runtime Cloudflare uses.
   webServer: {
-    command: `npm run build && npx wrangler dev --port ${port}`,
+    command: `npm run db:local && npx astro build --mode test && npx astro preview --port ${port} --ignore-lock`,
     url: `http://localhost:${port}/`,
     reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
-    env: { WRANGLER_SEND_METRICS: 'false' },
+    timeout: 180_000,
   },
 });

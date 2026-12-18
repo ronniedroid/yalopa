@@ -1,0 +1,19 @@
+{
+  // Code that runs in the Cloudflare Worker.
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "lib": ["ES2024"],
+    "types": [],
+    "noEmit": true
+  },
+  "include": [
+    ".astro/types.d.ts",
+    ".cloudflare/types/index.d.ts",
+    "src/server",
+    "src/worker.ts",
+    "src/pages/api",
+    "src/lib/api.ts",
+    "tests/server",
+    "cloudflare.config.ts"
+  ]
+}

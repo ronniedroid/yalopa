@@ -57,3 +57,23 @@ label select,label input{display:block;width:100%;margin-top:4px;color:var(--fg)
 .copy{display:flex;gap:8px}.copy input{flex:1}
 
 @media (prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+/* Teacher pages */
+.scroll{overflow-x:auto}
+.table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:1rem}
+.table th,.table td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.table th{font-size:.85rem;color:var(--mut);font-weight:600}
+.table tr:last-child td{border-bottom:0}
+.bar.thin{height:6px;margin:2px 0 4px;min-width:80px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stats .card{margin:0;color:var(--mut)}.stats b{display:block;font-size:2rem;color:var(--fg)}
+.join{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.join p{margin:0}
+.join-code{font:700 clamp(3rem,10vw,5.5rem)/1 ui-monospace,Consolas,monospace;letter-spacing:.12em}
+.join-code-inline{font-family:ui-monospace,Consolas,monospace;letter-spacing:.08em;font-size:1.3em}
+.actions{flex:0 0 auto;align-items:center}
+.actions>*{flex:0 0 auto}
+a.button{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none}
+a.button.alt{background:var(--card);color:var(--fg);border:1px solid var(--line)}
+button.small{min-height:36px;padding:6px 10px;font-size:.9rem}
+button.danger{color:var(--bad)}

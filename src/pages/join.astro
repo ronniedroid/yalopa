@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Join a class quiz" description="Join your class quiz with the code from the board." noindex>
+  <div id="app">
+    <h1>Join a class quiz</h1>
+    <noscript><p>This quiz needs JavaScript.</p></noscript>
+  </div>
+  <script>
+    import { mountJoin } from '../scripts/join';
+    mountJoin();
+  </script>
+</Base>
