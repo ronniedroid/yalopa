@@ -7,6 +7,7 @@ import {
   ALL,
   SOLO_POINTS,
   STEAL_POINTS,
+  canSteal,
   TEAM_POINTS,
   TIMER_CHOICES,
   buildRound,
@@ -307,12 +308,16 @@ export function mount() {
         t.s += pts;
         return showFeedback(g, k, `✅ ${esc(t.n)} scores ${pts}!`);
       }
-      if (!g.steal && g.teams.length > 1) {
+      if (!g.steal && canSteal(q, g.teams.length)) {
         g.steal = true;
         g.turn = (g.turn + 1) % g.teams.length;
         if (k >= 0) g.dimmed.push(k);
         save();
         return render();
+      }
+      if (!g.steal && g.teams.length > 1) {
+        // True/False: no steal, the other option would be a free 50 points.
+        return showFeedback(g, k, k < 0 ? `⏱ Time is up for ${esc(t.n)}. No steal on True/False.` : `❌ Wrong, ${esc(t.n)}. No steal on True/False.`);
       }
       return showFeedback(g, k, k < 0 ? '⏱ Time is up. Nobody got it.' : '❌ Nobody got it.');
     }

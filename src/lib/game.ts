@@ -7,6 +7,14 @@ export const TEAM_POINTS = 100;
 /** Points for a team that answers correctly on a steal. */
 export const STEAL_POINTS = 50;
 
+/**
+ * Whether a wrong answer passes to the next team for a steal.
+ * Not on two-option (True/False) questions: once one is wrong, the other is obviously right.
+ */
+export function canSteal(q: Pick<RoundQuestion, 'options'>, teamCount: number): boolean {
+  return teamCount > 1 && q.options.length > 2;
+}
+
 export const TIMER_CHOICES = [0, 10, 15, 20, 30, 45, 60] as const;
 export const COUNT_CHOICES = [10, 15, 20] as const;
 export const ALL = 'all';

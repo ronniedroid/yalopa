@@ -64,7 +64,7 @@ Editing a review never breaks past class quizzes: each student's questions are s
 
 ## How it plays
 
-**Team game** (your laptop on the projector). Teams take turns. Right answer = 100 points; a wrong answer passes to the next team for a 50-point steal. Optional timer per question; running out counts as wrong. Survives a page refresh. Nothing is sent to the server.
+**Team game** (your laptop on the projector). Teams take turns. Right answer = 100 points; a wrong answer passes to the next team for a 50-point steal (except on True/False questions, where the other answer would be a giveaway). Optional timer per question; running out counts as wrong. Survives a page refresh. Nothing is sent to the server.
 
 **Class quiz** (students' phones).
 1. On a review page choose **Class quiz → Start class quiz** (you log in the first time).

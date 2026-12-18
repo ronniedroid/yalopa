@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  ALL, SOLO_POINTS, buildRound, countChoices, pool, shuffle, shuffleOptions, soloScore,
+  ALL, SOLO_POINTS, buildRound, canSteal, countChoices, pool, shuffle, shuffleOptions, soloScore,
 } from '../src/lib/game';
 import type { Question } from '../src/lib/schema';
 
@@ -103,5 +103,19 @@ describe('solo scoring', () => {
     const allRight = Array.from({ length: 10 }, () => ({ picked: 0, ok: true }));
     expect(soloScore(allRight)).toBe(1000);
     expect(soloScore([{ picked: 0, ok: true }, { picked: 1, ok: false }, { picked: -1, ok: false }, { picked: 2, ok: true }])).toBe(200);
+  });
+});
+
+describe('canSteal', () => {
+  it('allows a steal on questions with 3+ options and 2+ teams', () => {
+    expect(canSteal({ options: ['a', 'b', 'c'] }, 2)).toBe(true);
+    expect(canSteal({ options: ['a', 'b', 'c', 'd'] }, 4)).toBe(true);
+  });
+  it('never steals on True/False questions', () => {
+    expect(canSteal({ options: ['True', 'False'] }, 2)).toBe(false);
+    expect(canSteal({ options: ['True', 'False'] }, 5)).toBe(false);
+  });
+  it('never steals with a single team', () => {
+    expect(canSteal({ options: ['a', 'b', 'c', 'd'] }, 1)).toBe(false);
   });
 });
