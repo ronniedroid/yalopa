@@ -1,0 +1,380 @@
+{
+  "title": "Linux LPI Review",
+  "subtitle": "Units 1–3: Introduction to Linux, the shell and command line, the filesystem",
+  "course": "Linux (LPI)",
+  "week": 10,
+  "topics": {
+    "unit-1": "Unit 1: Introduction to Linux",
+    "unit-2": "Unit 2: The shell and command line",
+    "unit-3": "Unit 3: The Linux filesystem"
+  },
+  "questions": [
+    {
+      "topic": "unit-1",
+      "q": "Which best describes an operating system?",
+      "options": ["Software that manages hardware and provides an environment for programs", "A program used only to browse files", "A physical part of the CPU", "A list of user passwords"],
+      "answer": 0,
+      "explain": "An operating system manages resources such as the CPU, memory, storage, devices, files and running programs."
+    },
+    {
+      "topic": "unit-1",
+      "q": "Which of these is NOT an operating system?",
+      "options": ["Bash", "Android", "Windows", "iOS"],
+      "answer": 0,
+      "explain": "Bash is a shell. Android, Windows and iOS are operating systems."
+    },
+    {
+      "topic": "unit-1",
+      "q": "What is the Linux kernel?",
+      "options": ["The central part of the OS that communicates with hardware and manages resources", "A terminal window", "A desktop theme", "A complete distribution"],
+      "answer": 0,
+      "explain": "The kernel is the core of the operating system. Linux itself is usually used through a distribution."
+    },
+    {
+      "topic": "unit-1",
+      "q": "Which of these is a Linux distribution?",
+      "options": ["Fedora", "Bash", "NTFS", "Android Studio"],
+      "answer": 0,
+      "explain": "Fedora, Ubuntu, Debian, Arch Linux and openSUSE are distributions."
+    },
+    {
+      "topic": "unit-1",
+      "q": "What does a Linux distribution combine?",
+      "options": ["The Linux kernel with other software to make a complete OS", "Only a desktop and a theme", "Windows and Linux", "Several shells"],
+      "answer": 0,
+      "explain": "A distribution is the kernel plus the other software needed for a complete operating system."
+    },
+    {
+      "topic": "unit-1",
+      "q": "Which of these is a desktop environment for Linux?",
+      "options": ["GNOME", "Debian", "Bash", "Arch Linux"],
+      "answer": 0,
+      "explain": "GNOME and KDE are the most common Linux desktop environments."
+    },
+    {
+      "topic": "unit-1",
+      "q": "What is a CLI?",
+      "options": ["A text interface where users enter commands", "A graphical desktop with windows and icons", "A type of kernel", "A Linux distribution"],
+      "answer": 0,
+      "explain": "A command-line interface lets users interact with the computer by entering commands."
+    },
+    {
+      "topic": "unit-1",
+      "q": "What is the correct order in which a command travels?",
+      "options": ["User → Terminal → Shell → Operating System", "User → Shell → Terminal → Operating System", "Terminal → User → Kernel → Shell", "Shell → User → Terminal → Operating System"],
+      "answer": 0,
+      "explain": "You type in the terminal, the shell interprets the command, and the operating system carries it out."
+    },
+    {
+      "topic": "unit-1",
+      "q": "Which statement is correct?",
+      "options": ["The terminal is where commands are entered; the shell interprets them", "The shell is where commands are typed; the terminal interprets them", "The terminal and the shell are the same thing", "Neither is needed to run commands"],
+      "answer": 0,
+      "explain": "The terminal gives access to a shell, and the shell interprets the commands."
+    },
+    {
+      "topic": "unit-1",
+      "q": "In this command, what is -l?",
+      "code": "ls -l /home",
+      "options": ["An option", "An argument", "The command", "The shell"],
+      "answer": 0,
+      "explain": "An option changes how a command behaves."
+    },
+    {
+      "topic": "unit-1",
+      "q": "In this command, what is /home?",
+      "code": "ls -l /home",
+      "options": ["An argument", "An option", "The command", "The terminal"],
+      "answer": 0,
+      "explain": "An argument is the information the command operates on."
+    },
+    {
+      "topic": "unit-1",
+      "q": "Which command opens the manual page for ls?",
+      "options": ["man ls", "ls --manual", "pwd ls", "help /home"],
+      "answer": 0,
+      "explain": "man displays a command's manual page."
+    },
+    {
+      "topic": "unit-1",
+      "q": "Which command shows a short help message for ls?",
+      "options": ["ls --help", "man /home", "ls --short", "pwd --help"],
+      "answer": 0,
+      "explain": "Many commands print a short help message with --help."
+    },
+    {
+      "topic": "unit-1",
+      "q": "What does ls do when no path is given?",
+      "options": ["Lists the current directory", "Shows an error", "Lists only /home", "Lists only the root directory"],
+      "answer": 0,
+      "explain": "With no path, ls lists the contents of the current directory."
+    },
+    {
+      "topic": "unit-1",
+      "q": "What does the pwd command display?",
+      "options": ["The current working directory", "The manual page", "The command history", "The exit status"],
+      "answer": 0,
+      "explain": "pwd prints the current working directory."
+    },
+    {
+      "topic": "unit-1",
+      "q": "You must memorize every option of every Linux command.",
+      "options": ["True", "False"],
+      "answer": 1,
+      "explain": "Learning to use the documentation is the important skill; you do not need to memorize every option."
+    },
+    {
+      "topic": "unit-2",
+      "q": "What does Bash stand for?",
+      "options": ["Bourne Again Shell", "Binary Access System Host", "Basic Administration Shell", "Bourne Argument Syntax Handler"],
+      "answer": 0,
+      "explain": "Bash is the Bourne Again Shell, one of the most common Linux shells."
+    },
+    {
+      "topic": "unit-2",
+      "q": "What is a shell?",
+      "options": ["A program that accepts commands and executes them", "The central part of the operating system", "A physical device", "A desktop environment"],
+      "answer": 0,
+      "explain": "The shell is the interface between the user and the operating system."
+    },
+    {
+      "topic": "unit-2",
+      "q": "Which of these can Bash do?",
+      "options": ["Run scripts", "Replace the kernel", "Draw windows and icons", "Repair hardware"],
+      "answer": 0,
+      "explain": "Bash executes commands, manages variables, connects commands and runs scripts."
+    },
+    {
+      "topic": "unit-2",
+      "q": "Which command displays previously entered commands?",
+      "options": ["history", "date", "echo", "man"],
+      "answer": 0,
+      "explain": "history shows the commands Bash has kept."
+    },
+    {
+      "topic": "unit-2",
+      "q": "Which key retrieves a previous command?",
+      "options": ["Up Arrow", "Tab", "Home", "Backspace"],
+      "answer": 0,
+      "explain": "The Up Arrow steps back through the command history."
+    },
+    {
+      "topic": "unit-2",
+      "q": "Which key moves the cursor to the beginning of the line?",
+      "options": ["Home", "End", "Tab", "Right Arrow"],
+      "answer": 0,
+      "explain": "Home goes to the start of the line and End goes to the end."
+    },
+    {
+      "topic": "unit-2",
+      "q": "Which key completes a partially typed filename?",
+      "options": ["Tab", "Home", "Up Arrow", "Escape"],
+      "answer": 0,
+      "explain": "Tab completes commands, filenames and directories."
+    },
+    {
+      "topic": "unit-2",
+      "q": "Why is Tab completion useful?",
+      "options": ["It is faster and reduces typing errors", "It deletes long filenames", "It runs the command automatically", "It changes PATH"],
+      "answer": 0,
+      "explain": "Tab saves typing and avoids mistakes in long names."
+    },
+    {
+      "topic": "unit-2",
+      "q": "What does this command display?",
+      "code": "echo \"$HOME\"",
+      "options": ["The user's home directory", "The current date", "The previous exit status", "The command history"],
+      "answer": 0,
+      "explain": "$HOME holds the user's home directory."
+    },
+    {
+      "topic": "unit-2",
+      "q": "What does this command display?",
+      "code": "echo \"$USER\"",
+      "options": ["The name of the current user", "The home directory", "The PATH", "The current date"],
+      "answer": 0,
+      "explain": "$USER holds the current user's name."
+    },
+    {
+      "topic": "unit-2",
+      "q": "What does PATH contain?",
+      "options": ["Directories searched for executable commands", "Previously entered commands", "File ownership information", "Only the current directory"],
+      "answer": 0,
+      "explain": "PATH lists the directories where the shell looks for commands."
+    },
+    {
+      "topic": "unit-2",
+      "q": "What separates the directories in this PATH?",
+      "code": "/usr/local/bin:/usr/bin:/bin",
+      "options": ["Colons", "Spaces", "Commas", "Dots"],
+      "answer": 0,
+      "explain": "The directories in PATH are separated by colons."
+    },
+    {
+      "topic": "unit-2",
+      "q": "You type ls. How does the shell find the program?",
+      "options": ["It searches the directories in PATH", "It searches only the current directory", "It asks the user for the location", "It looks in the command history"],
+      "answer": 0,
+      "explain": "The shell searches the directories in PATH to find the program."
+    },
+    {
+      "topic": "unit-2",
+      "q": "Which is an example of something the shell expands before running a command?",
+      "options": ["~", "pwd", "man", "-l"],
+      "answer": 0,
+      "explain": "The shell can expand special characters such as ~, * and ?."
+    },
+    {
+      "topic": "unit-2",
+      "q": "After a successful command, what does this normally print?",
+      "code": "echo $?",
+      "options": ["0", "1", "The command name", "The username"],
+      "answer": 0,
+      "explain": "An exit status of 0 normally means success."
+    },
+    {
+      "topic": "unit-2",
+      "q": "A command finishes with a non-zero exit status. What does that normally mean?",
+      "options": ["Something went wrong", "The command succeeded", "The command is still running", "The shell closed"],
+      "answer": 0,
+      "explain": "Non-zero values normally report that something went wrong."
+    },
+    {
+      "topic": "unit-2",
+      "q": "An exit status of 0 normally indicates success.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explain": "0 means success; any other value reports another outcome."
+    },
+    {
+      "topic": "unit-3",
+      "q": "How is the root directory written?",
+      "options": ["/", "~", "..", "/home"],
+      "answer": 0,
+      "explain": "/ is at the top of the filesystem hierarchy."
+    },
+    {
+      "topic": "unit-3",
+      "q": "The root directory is the same as the root user's home directory.",
+      "options": ["True", "False"],
+      "answer": 1,
+      "explain": "They are different things."
+    },
+    {
+      "topic": "unit-3",
+      "q": "Which directory usually contains system configuration files?",
+      "options": ["/etc", "/tmp", "/home", "/dev"],
+      "answer": 0,
+      "explain": "/etc holds system configuration files."
+    },
+    {
+      "topic": "unit-3",
+      "q": "Where are users' personal directories, such as /home/ali, found?",
+      "options": ["/home", "/etc", "/var", "/proc"],
+      "answer": 0,
+      "explain": "/home contains users' personal directories."
+    },
+    {
+      "topic": "unit-3",
+      "q": "Which directory contains variable data such as logs and caches?",
+      "options": ["/var", "/tmp", "/usr", "/dev"],
+      "answer": 0,
+      "explain": "/var holds variable data."
+    },
+    {
+      "topic": "unit-3",
+      "q": "Which directory is used for temporary files?",
+      "options": ["/tmp", "/var", "/etc", "/proc"],
+      "answer": 0,
+      "explain": "/tmp is for temporary files."
+    },
+    {
+      "topic": "unit-3",
+      "q": "What does /proc provide?",
+      "options": ["Information about running processes and the kernel", "Users' personal files", "Device representations", "Temporary files"],
+      "answer": 0,
+      "explain": "/proc shows information about processes and the kernel."
+    },
+    {
+      "topic": "unit-3",
+      "q": "What does /dev contain?",
+      "options": ["Device representations", "System configuration files", "Logs and caches", "Users' home directories"],
+      "answer": 0,
+      "explain": "/dev contains device representations."
+    },
+    {
+      "topic": "unit-3",
+      "q": "Which path is absolute?",
+      "options": ["/home/ali/notes.txt", "Documents/notes.txt", "../notes.txt", "./notes.txt"],
+      "answer": 0,
+      "explain": "An absolute path starts from /."
+    },
+    {
+      "topic": "unit-3",
+      "q": "What does .. represent in a path?",
+      "options": ["The parent directory", "The current directory", "The root directory", "The home directory"],
+      "answer": 0,
+      "explain": "Two dots mean the directory one level above."
+    },
+    {
+      "topic": "unit-3",
+      "q": "What does a single . represent in a path?",
+      "options": ["The current directory", "The parent directory", "The root directory", "The home directory"],
+      "answer": 0,
+      "explain": "One dot means the current directory."
+    },
+    {
+      "topic": "unit-3",
+      "q": "A relative path is interpreted from where?",
+      "options": ["The current working directory", "The root directory", "The /etc directory", "The shell's PATH"],
+      "answer": 0,
+      "explain": "A relative path starts from the current working directory."
+    },
+    {
+      "topic": "unit-3",
+      "q": "What does this command do?",
+      "code": "cd ~",
+      "options": ["Moves to your home directory", "Moves to the root directory", "Moves to the parent directory", "Lists your files"],
+      "answer": 0,
+      "explain": "~ represents the current user's home directory."
+    },
+    {
+      "topic": "unit-3",
+      "q": "The current directory is /home/ali. Where does the next command take you?",
+      "code": "pwd\n/home/ali\ncd Documents",
+      "options": ["/home/ali/Documents", "/Documents", "/home/Documents", "/etc/Documents"],
+      "answer": 0,
+      "explain": "Documents is a relative path, so it starts from /home/ali."
+    },
+    {
+      "topic": "unit-3",
+      "q": "You are in /home/ali. Where are you after this command?",
+      "code": "cd ..",
+      "options": ["/home", "/", "/home/ali/..", "/etc"],
+      "answer": 0,
+      "explain": ".. moves to the parent directory."
+    },
+    {
+      "topic": "unit-3",
+      "q": "You start in /home/user. Where are you at the end?",
+      "code": "cd /tmp\ncd ..",
+      "options": ["/", "/tmp", "/home", "/home/user"],
+      "answer": 0,
+      "explain": "cd /tmp goes to /tmp, then cd .. goes to its parent, which is /."
+    },
+    {
+      "topic": "unit-3",
+      "q": "The current directory is /home/alex. What does Documents/file.txt refer to?",
+      "options": ["/home/alex/Documents/file.txt", "/Documents/file.txt", "/home/Documents/file.txt", "/file.txt"],
+      "answer": 0,
+      "explain": "A relative path is added to the current directory."
+    },
+    {
+      "topic": "unit-3",
+      "q": "An absolute path means the same thing wherever you are in the filesystem.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explain": "It starts at /, so it does not depend on the current directory."
+    }
+  ]
+}

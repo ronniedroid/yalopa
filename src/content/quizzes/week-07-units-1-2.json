@@ -1,0 +1,192 @@
+{
+  "title": "Mobile Technology Review",
+  "subtitle": "Units 1 and 2",
+  "course": "Mobile Technology",
+  "week": 7,
+  "topics": {
+    "unit-1": "Unit 1: Introduction",
+    "unit-2": "Unit 2: Devices and hardware"
+  },
+  "questions": [
+    {
+      "topic": "unit-1",
+      "q": "Mobile technology lets people use computing and communication…",
+      "options": ["only at a desk", "while moving from place to place", "only when plugged in", "without any software"],
+      "answer": 1,
+      "explain": "It is technology that allows computing and communication while moving."
+    },
+    {
+      "topic": "unit-1",
+      "q": "A device is mobile simply because it is small.",
+      "options": ["True", "False"],
+      "answer": 1,
+      "explain": "Small is not the same as mobile: a mobile device must operate while its user moves."
+    },
+    {
+      "topic": "unit-1",
+      "q": "Which is a typical mobile device?",
+      "options": ["Desktop on an office desk", "Smartwatch", "Wall-mounted monitor", "Fixed printer"],
+      "answer": 1,
+      "explain": "Smartphones, tablets, smartwatches and hotspots are mobile; a desktop normally stays put."
+    },
+    {
+      "topic": "unit-1",
+      "q": "How is information sent without a physical cable?",
+      "options": ["Through electromagnetic waves", "Through the battery", "Through the storage", "Through the screen"],
+      "answer": 0,
+      "explain": "Wireless communication transmits information through electromagnetic waves."
+    },
+    {
+      "topic": "unit-1",
+      "q": "Android and iOS belong to which layer?",
+      "options": ["Applications", "Operating System & APIs", "Mobile Hardware", "Communication Networks"],
+      "answer": 1,
+      "explain": "Android, iOS and system services form the OS & APIs layer."
+    },
+    {
+      "topic": "unit-1",
+      "q": "Which layer holds the CPU, memory, sensors and wireless radios?",
+      "options": ["Applications", "Operating System & APIs", "Mobile Hardware", "Communication Networks"],
+      "answer": 2,
+      "explain": "Mobile hardware: CPU, memory, sensors and wireless radios."
+    },
+    {
+      "topic": "unit-1",
+      "q": "In the layer model, each layer depends on…",
+      "options": ["the layers below it", "the layers above it", "no other layer", "the battery only"],
+      "answer": 0,
+      "explain": "Each layer depends on the layers below it."
+    },
+    {
+      "topic": "unit-1",
+      "q": "A mobile phone automatically means Internet access.",
+      "options": ["True", "False"],
+      "answer": 1,
+      "explain": "A phone can use Bluetooth, Wi-Fi or a cellular network, so there are several paths."
+    },
+    {
+      "topic": "unit-1",
+      "q": "Which path goes through a cell tower and a core network?",
+      "options": ["Cellular", "Wi-Fi", "Bluetooth", "Wired USB"],
+      "answer": 0,
+      "explain": "Cellular: phone → cell tower → core network → Internet."
+    },
+    {
+      "topic": "unit-1",
+      "q": "Which is an advantage of mobile technology?",
+      "options": ["Accepting payments wirelessly", "No training needed", "Devices are always cheap", "Data is always safe"],
+      "answer": 0,
+      "explain": "Wireless payments are one listed advantage."
+    },
+    {
+      "topic": "unit-1",
+      "q": "Staff needing instruction on new technology is which disadvantage?",
+      "options": ["Training", "Cost", "Security", "Speed"],
+      "answer": 0,
+      "explain": "Staff and users may need instruction to use new technology well."
+    },
+    {
+      "topic": "unit-1",
+      "q": "Who pioneered early wireless telegraphy in the 1890s?",
+      "options": ["Tesla and Marconi", "Edison and Bell", "Jobs and Wozniak", "Gates and Allen"],
+      "answer": 0,
+      "explain": "Tesla and Marconi. The first commercial cellular service followed in 1983, in Chicago."
+    },
+    {
+      "topic": "unit-2",
+      "q": "Inside the glass, a smartphone is a complete…",
+      "options": ["computer", "landline phone", "television", "radio only"],
+      "answer": 0,
+      "explain": "A smartphone may look like a simple screen, but inside it is a complete computer."
+    },
+    {
+      "topic": "unit-2",
+      "q": "Which component carries out an app’s instructions?",
+      "options": ["CPU", "Battery", "Proximity sensor", "Display"],
+      "answer": 0,
+      "explain": "The CPU executes instructions."
+    },
+    {
+      "topic": "unit-2",
+      "q": "Application → ? → CPU → Results. What fills the gap?",
+      "options": ["Instructions", "Sensors", "Storage", "Cell tower"],
+      "answer": 0,
+      "explain": "Applications are made of instructions that tell the processor what to do."
+    },
+    {
+      "topic": "unit-2",
+      "q": "What normally happens to RAM contents when power is lost?",
+      "options": ["They are lost", "They are always kept", "They move to storage automatically", "They go to the display"],
+      "answer": 0,
+      "explain": "RAM is fast, temporary working memory."
+    },
+    {
+      "topic": "unit-2",
+      "q": "Which component keeps photos, apps and the OS for longer?",
+      "options": ["Storage", "RAM", "Magnetometer", "Speaker"],
+      "answer": 0,
+      "explain": "Storage keeps data for longer."
+    },
+    {
+      "topic": "unit-2",
+      "q": "Where does a running app keep the data it is using right now?",
+      "options": ["RAM", "Storage only", "Battery", "Accelerometer"],
+      "answer": 0,
+      "explain": "Running applications need RAM for the data they currently use."
+    },
+    {
+      "topic": "unit-2",
+      "q": "Which can all use a lot of battery?",
+      "options": ["Display, processor, cameras, radios", "Only the speaker", "Only storage", "Only sensors"],
+      "answer": 0,
+      "explain": "That is why mobile hardware is designed with power efficiency in mind."
+    },
+    {
+      "topic": "unit-2",
+      "q": "Which sensor can help adjust screen brightness?",
+      "options": ["Ambient light sensor", "Magnetometer", "Accelerometer", "Proximity sensor"],
+      "answer": 0,
+      "explain": "The ambient light sensor helps adjust brightness; the accelerometer detects movement."
+    },
+    {
+      "topic": "unit-2",
+      "q": "Which of these is NOT a sensor?",
+      "options": ["Gyroscope", "Proximity sensor", "Magnetometer", "Bluetooth radio"],
+      "answer": 3,
+      "explain": "Bluetooth is a wireless radio system, not a sensor."
+    },
+    {
+      "topic": "unit-2",
+      "q": "Which group has only wireless radio systems?",
+      "options": ["Cellular, Wi-Fi, Bluetooth", "Gyroscope, Cellular, NFC", "RAM, Wi-Fi, NFC", "CPU, Bluetooth, GNSS"],
+      "answer": 0,
+      "explain": "Cellular, Wi-Fi, Bluetooth, GNSS and NFC are separate radio systems."
+    },
+    {
+      "topic": "unit-2",
+      "q": "A phone has one universal wireless connection.",
+      "options": ["True", "False"],
+      "answer": 1,
+      "explain": "It has several specialised systems, each for a different purpose."
+    },
+    {
+      "topic": "unit-2",
+      "q": "Best description of a smartphone?",
+      "options": ["A small general-purpose computer with many communication systems and sensors", "A single-purpose telephone", "A large server", "A screen with no processor"],
+      "answer": 0,
+      "explain": "That is the key idea of Unit 2."
+    },
+    {
+      "q": "Which hardware lets one phone use Wi-Fi, Bluetooth and cellular?",
+      "options": ["Wireless radios", "Ambient light sensor", "Display", "RAM"],
+      "answer": 0,
+      "explain": "Several radios, each for a different purpose, give the phone its different paths."
+    },
+    {
+      "q": "A small device with no battery and no wireless connection is truly mobile.",
+      "options": ["True", "False"],
+      "answer": 1,
+      "explain": "Mobility needs portable power and wireless communication."
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mobile Communication Review Game</title>
+<style>
+:root{--bg:#f4f7fb;--fg:#14213d;--card:#fff;--mut:#5b6b85;--line:#d5deea;--acc:#1368ce;--ok:#26890c;--bad:#c62828;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1728;--fg:#eaf0fa;--card:#1a2540;--mut:#9fb0cc;--line:#2d3b5c;--acc:#5aa2ff;--ok:#5fcf3f;--bad:#ff6b6b}}
+:root[data-theme="dark"]{--bg:#0f1728;--fg:#eaf0fa;--card:#1a2540;--mut:#9fb0cc;--line:#2d3b5c;--acc:#5aa2ff;--ok:#5fcf3f;--bad:#ff6b6b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:2rem;margin:.2em 0}h2{margin:.2em 0}.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 220px}
+button,select,input{font:inherit;border-radius:10px;border:1px solid var(--line);padding:10px 14px;background:var(--card);color:var(--fg);max-width:100%}
+button{cursor:pointer;background:var(--acc);color:#fff;border:0;font-weight:700}button.alt{background:var(--card);color:var(--fg);border:1px solid var(--line)}
+label{display:block;margin:8px 0;font-size:.9rem;color:var(--mut)}label select,label input{display:block;width:100%;margin-top:4px;color:var(--fg)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--acc);transition:width .1s linear}
+.q{font-size:1.5rem;font-weight:700;margin:10px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;min-height:72px;font-size:1.1rem;color:#fff}
+.c0{background:#e21b3c}.c1{background:#1368ce}.c2{background:#b07800}.c3{background:#26890c}
+.opt.dim{opacity:.35}.opt.right{outline:5px solid var(--ok)}.opt.wrong{outline:5px solid var(--bad)}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--line);font-size:.8rem;margin-right:6px}
+.teams{display:flex;gap:8px;flex-wrap:wrap}.team{flex:1 1 120px;padding:8px 12px;border-radius:10px;background:var(--card);border:2px solid var(--line)}.team.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 15%,var(--card))}.team b{font-size:1.4rem;display:block}
+.good{color:var(--ok)}.badc{color:var(--bad)}
+</style></head><body><div id="app"></div>
+<script>
+// Question bank: [topic (1 signals, 2 radio waves, 3 transmitter/receiver/antenna, 4 networks, 0 = mixed with Units 1 and 2), question, options, index of correct option, explanation]
+const Q=[[1, "Information can be represented as…", ["signals that travel through the air", "only printed letters", "physical cables only", "batteries"], 0, "Information can be represented as signals and transmitted through the air."], [1, "What does a phone do with information before it is sent wirelessly?", ["Converts it into signals using its radio system", "Sends the letters directly through the air", "Stores it in RAM only", "Deletes it"], 0, "The phone converts information into signals using its radio system."], [1, "You send “Hello!”. What does the phone transmit through the air?", ["A signal that represents the data", "The letters H-e-l-l-o", "The screen image", "The battery charge"], 0, "The phone does not transmit the letters directly: the message becomes data, then a signal."], [1, "Which is the correct order for sending “Hello!”?", ["Typed text → digital data → encoded signal → radio transmission", "Encoded signal → typed text → radio transmission → digital data", "Radio transmission → digital data → typed text → encoded signal", "Digital data → radio transmission → typed text → encoded signal"], 0, "Text becomes digital data, the data is encoded into a signal, and the signal is transmitted."], [1, "What does the receiving system do with the received signal?", ["Decodes it back into data", "Encodes it again", "Ignores it", "Turns it into battery charge"], 0, "The receiving system performs the reverse process: received signal → decoded data → “Hello!”."], [1, "Encoding means…", ["converting data into a signal for transmission", "converting a signal back into data", "storing data in RAM", "finding the destination"], 0, "The sender encodes data into a signal; the receiver decodes it."], [1, "The sender performs the decoding step.", ["True", "False"], 1, "The sender encodes; the receiver decodes."], [2, "Wireless communication uses…", ["electromagnetic waves", "sound waves only", "light bulbs", "cables"], 0, "Wireless communication uses electromagnetic waves."], [2, "What is a radio wave?", ["An electromagnetic wave used to carry information through the air", "A wire inside the phone", "A type of battery", "A sensor"], 0, "Radio waves travel through the air and carry information."], [2, "Frequency is…", ["the number of wave cycles per second", "the length of a cable", "the size of an antenna", "the amount of data stored"], 0, "Frequency is the number of wave cycles per second."], [2, "In which unit is frequency measured?", ["Hertz", "Bytes", "Volts", "Pixels"], 0, "Frequency is measured in hertz."], [2, "Different wireless systems use…", ["different frequency ranges", "exactly the same frequency", "no frequencies", "only cables"], 0, "Cellular networks, Wi-Fi, Bluetooth and others use different radio technologies and frequency bands."], [2, "Cellular networks, Wi-Fi and Bluetooth all use the same radio technology.", ["True", "False"], 1, "They operate using different radio technologies and frequency bands."], [3, "Communication usually requires…", ["both sides to send and receive", "only sending", "only receiving", "no hardware"], 0, "Both sides need to be able to send and receive information."], [3, "Which hardware prepares information as a signal and sends it through an antenna?", ["Transmitter", "Receiver", "Display", "Battery"], 0, "That is the job of the transmitter."], [3, "Which hardware detects an incoming signal and converts it into usable information?", ["Receiver", "Transmitter", "Speaker", "Storage"], 0, "That is the job of the receiver."], [3, "What does the antenna do?", ["Interacts with electromagnetic waves so the phone can transmit or receive", "Stores photos", "Powers the display", "Measures movement"], 0, "The antenna lets the phone interact with electromagnetic waves."], [3, "Why may a modern phone have several antennas?", ["It supports many wireless technologies and frequency bands", "Each app needs its own antenna", "To make the battery last longer", "Antennas replace the CPU"], 0, "Multiple antennas support many wireless technologies and frequency bands."], [3, "Which part works together with the antenna to transmit and receive signals?", ["The radio circuitry", "The ambient light sensor", "The speaker", "The storage"], 0, "The phone’s radio circuitry works with the antenna."], [3, "Which list contains the parts a phone needs for wireless communication?", ["Transmitter, receiver, antennas, processing hardware", "Display, speaker, camera", "RAM, storage, battery", "Gyroscope, magnetometer, proximity sensor"], 0, "These systems work together."], [4, "Two distant phones normally exchange information through…", ["a communication network", "a direct phone-to-phone radio link", "a USB cable", "the battery"], 0, "Not through a direct radio link, but through a communication network."], [4, "Why is radio alone not enough to call someone across the country?", ["The phone also needs a network to connect, identify itself, find the destination and deliver the information", "Radio cannot carry information", "Phones have no antennas", "Calls do not use signals"], 0, "Radio only solves part of the problem: the network does the rest."], [4, "Which is NOT one of the things a phone needs to do for a long-distance call?", ["Charge its battery", "Connect to a nearby network", "Identify itself", "Find the destination"], 0, "The list: connect, identify itself, send, find the destination, deliver, receive the response."], [4, "Which need comes first in a long-distance call?", ["Connect to a nearby network", "Deliver the information", "Receive the response", "Find the destination"], 0, "The phone first connects to a nearby network."], [4, "In a call through a network, information travels…", ["in both directions", "only from Phone A to Phone B", "only from Phone B to Phone A", "only inside the phone"], 0, "The arrows show information travelling in both directions."], [4, "Wireless communication provides…", ["the connection between the device and the network", "the whole communication system by itself", "power for the device", "storage for apps"], 0, "Wireless communication connects the device to the network."], [4, "Radio solves the whole communication problem.", ["True", "False"], 1, "The network then provides the larger communication system."], [0, "In the layer model from Unit 1, wireless technologies connect the device to…", ["communication networks", "applications", "the battery", "sensors"], 0, "Wireless technologies connect to communication networks."], [0, "Which Unit 2 component communicates wirelessly?", ["Wireless radios", "Ambient light sensor", "Storage", "Display"], 0, "Phones contain several radio systems, each for a different purpose."], [0, "A phone uses cellular. After the cell tower, where does the information go?", ["The core network", "A nearby Bluetooth device", "The gyroscope", "The battery"], 0, "Cellular: phone → cell tower → core network → Internet."]];
+const $=s=>document.querySelector(s),app=$('#app'),SH=['▲','◆','●','■'];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let S={},timer=null;
+function home(){clearInterval(timer);app.innerHTML=`<h1>📡 Mobile Communication Review</h1><p class="mut">Unit 3 · review game and quiz</p>
+<div class="row"><div class="card"><h2>👥 Team game</h2><p>One screen for the whole class. Teams take turns; a wrong answer can be stolen by the next team.</p><button onclick="setup('team')">Set up teams</button></div>
+<div class="card"><h2>🧑 Solo quiz</h2><p>Each student plays on their own device. Correct answers and streaks earn points.</p><button onclick="setup('solo')">Start solo quiz</button></div></div>`}
+function setup(m){const t=m=='team';app.innerHTML=`<h1>${t?'Team game':'Solo quiz'}</h1><div class="card"><div class="row">
+${t?'<label>Teams<select id="nt"><option>2<option selected>3<option>4<option>5</select></label>':'<label>Your name<input id="nm" placeholder="Name" maxlength="30"></label>'}
+<label>Topics<select id="un"><option value="9">All topics<option value="1">Signals and encoding<option value="2">Radio waves and frequency<option value="3">Transmitter, receiver, antenna<option value="4">Networks</select></label>
+<label>Questions<select id="nq"><option>10<option selected>15<option>20<option value="99">All</select></label>
+</div>
+${t?'':'<label>Mode<select id="rv"><option value="1">Review: explanation after every answer<option value="0">Quiz: explanations at the end</select></label>'}
+<button onclick="start('${m}')">Start</button> <button class="alt" onclick="home()">Back</button></div>`}
+function start(m){const u=+$('#un').value,pool=Q.filter(x=>u==9||x[0]==u),n=Math.min(+$('#nq').value,pool.length);
+const qs=shuf(pool).slice(0,n).map(([w,q,o,a,e])=>{if(o.length<4)return{q,o,a,e};const ix=shuf([0,1,2,3]);return{q,o:ix.map(i=>o[i]),a:ix.indexOf(a),e}});
+S={m,qs,i:0,log:[],score:0,streak:0,best:0};
+if(m=='team'){const nt=+$('#nt').value;S.teams=Array.from({length:nt},(_,k)=>({n:'Team '+(k+1),s:0}))}
+else{S.name=$('#nm').value.trim()||'Player';S.rv=$('#rv').value=='1'}
+play()}
+function play(){const q=S.qs[S.i];S.locked=false;
+if(S.m=='team'){S.turn=S.i%S.teams.length;S.first=S.turn;S.steal=false}
+app.innerHTML=`<div class="mut">Question ${S.i+1} of ${S.qs.length}</div>
+${S.m=='team'?`<div class="teams" id="tm"></div><p id="who"></p>`:`<div class="mut">Score <b>${S.score}</b> · Streak ${S.streak}</div>`}
+<div class="q">${esc(q.q)}</div><div class="opts">${q.o.map((o,i)=>`<button class="opt c${q.o.length==2?i+(i?0:0):i}" onclick="pick(${i})"><b>${SH[i]}</b> ${esc(o)}</button>`).join('')}</div><div id="fb"></div>`;
+teams()}
+function teams(){if(S.m!='team')return;$('#tm').innerHTML=S.teams.map((t,k)=>`<div class="team ${k==S.turn?'on':''}">${esc(t.n)}<b>${t.s}</b></div>`).join('');
+$('#who').innerHTML=S.steal?`🔁 Steal chance for <b>${esc(S.teams[S.turn].n)}</b> (50 points)`:`🎯 <b>${esc(S.teams[S.turn].n)}</b> to answer (100 points)`}
+function pick(i){if(S.locked)return;const q=S.qs[S.i],ok=i==q.a;
+if(S.m=='team'){const t=S.teams[S.turn];if(ok){t.s+=S.steal?50:100;return reveal(i,`✅ ${esc(t.n)} scores ${S.steal?50:100}!`)}
+if(!S.steal&&S.teams.length>1){S.steal=true;S.turn=(S.turn+1)%S.teams.length;teams();document.querySelectorAll('.opt')[i]?.classList.add('dim');document.querySelectorAll('.opt')[i]?.setAttribute('disabled','');return}
+return reveal(i,'❌ Nobody got it.')}
+let pts=0;if(ok){S.streak++;S.best=Math.max(S.best,S.streak);pts=1000+Math.min(250,50*(S.streak-1));S.score+=pts}else S.streak=0;
+S.log.push({q,i,ok});if(S.rv)return reveal(i,ok?`✅ +${pts} points`:'❌ Not quite');
+S.locked=true;clearInterval(timer);next()}
+function reveal(i,msg){S.locked=true;clearInterval(timer);const q=S.qs[S.i];
+document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k==q.a)b.classList.add('right');else if(k==i)b.classList.add('wrong');else b.classList.add('dim')});
+$('#fb').innerHTML=`<div class="card"><h2>${msg}</h2><p>${esc(q.e)}</p><button onclick="next()">${S.i+1<S.qs.length?'Next question':'See results'}</button></div>`;
+if(S.m=='team')teams()}
+function next(){S.i++;S.i<S.qs.length?play():end()}
+function end(){clearInterval(timer);if(S.m=='team'){const r=[...S.teams].sort((a,b)=>b.s-a.s);
+app.innerHTML=`<h1>🏆 Final scores</h1>${r.map((t,k)=>`<div class="card"><h2>${['🥇','🥈','🥉'][k]||'🎖️'} ${esc(t.n)}: ${t.s} points</h2></div>`).join('')}<button onclick="home()">Play again</button>`;return}
+const c=S.log.filter(x=>x.ok).length,n=S.qs.length,p=c/n*100,rank=p>=90?'Signal Master':p>=70?'Antenna Ace':p>=50?'Connected':'Warming up',miss=S.log.filter(x=>!x.ok);
+const code=`Mobile Technology Unit 3 review | ${S.name} | ${S.score} pts | ${c}/${n} correct | ${new Date().toLocaleDateString()}`;
+app.innerHTML=`<h1>🏁 ${esc(S.name)}, you are a ${rank}!</h1><div class="card"><h2>${S.score} points</h2><p>${c} of ${n} correct · best streak ${S.best}</p>
+<p class="mut">Result code (show your teacher):</p><input readonly style="width:100%" value="${esc(code)}" onclick="this.select()"></div>
+<h2>${miss.length?'Review these':'Perfect round! 🎉'}</h2>${miss.map(x=>`<div class="card"><b>${esc(x.q.q)}</b><p class="good">✔ ${esc(x.q.o[x.q.a])}</p><p class="mut">${esc(x.q.e)}</p></div>`).join('')}<button onclick="home()">Play again</button>`}
+home();
+</script></body></html>

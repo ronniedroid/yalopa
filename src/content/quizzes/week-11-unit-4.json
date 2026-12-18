@@ -1,0 +1,224 @@
+{
+  "title": "Cellular Networks Review",
+  "subtitle": "Unit 4",
+  "course": "Mobile Technology",
+  "week": 11,
+  "topics": {
+    "cells-and-frequency-reuse": "Cells and frequency reuse",
+    "connecting-handover-and-roaming": "Connecting, handover and roaming",
+    "coverage-and-capacity": "Coverage and capacity",
+    "network-components-and-cell-sizes": "Network components and cell sizes"
+  },
+  "questions": [
+    {
+      "topic": "cells-and-frequency-reuse",
+      "q": "What is a cell in a cellular network?",
+      "options": ["A geographical coverage area served by a base station", "A battery inside a mobile phone", "The complete Internet", "A type of application permission"],
+      "answer": 0,
+      "explain": "A cell is a geographical coverage area served by a base station in a cellular network."
+    },
+    {
+      "topic": "cells-and-frequency-reuse",
+      "q": "How does a cellular network cover a large geographical area?",
+      "options": ["By dividing the area into smaller cells placed side by side", "By using one giant tower for the whole country", "By connecting every phone with cables", "By removing all base stations"],
+      "answer": 0,
+      "explain": "A cellular network divides a large geographical area into smaller coverage areas called cells."
+    },
+    {
+      "topic": "cells-and-frequency-reuse",
+      "q": "Cells are often drawn as hexagons in diagrams. What is true about real cells?",
+      "options": ["Real cells overlap and have irregular shapes", "Real cells are exact geometric hexagons", "Real cells never touch or overlap", "Real cells are always perfect squares"],
+      "answer": 0,
+      "explain": "The hexagon is only a teaching model; real coverage is irregular and real cells overlap."
+    },
+    {
+      "topic": "cells-and-frequency-reuse",
+      "q": "Why do cellular networks divide a large region into cells?",
+      "options": ["To manage limited radio resources efficiently and reuse frequencies without major interference", "To prevent subscribers from moving", "To remove the need for antennas", "To make every cell use a unique mobile operating system"],
+      "answer": 0,
+      "explain": "Radio spectrum is limited; dividing into cells prevents widespread interference and allows frequency reuse."
+    },
+    {
+      "topic": "cells-and-frequency-reuse",
+      "q": "What major problem would happen if every phone in a huge area used the same radio resources without coordination?",
+      "options": ["Interference would become a major problem", "Phones would lose their stored photos", "Batteries would never charge", "Screens would turn off"],
+      "answer": 0,
+      "explain": "Without coordination across the limited radio spectrum, interference becomes a major problem."
+    },
+    {
+      "topic": "cells-and-frequency-reuse",
+      "q": "What is frequency reuse?",
+      "options": ["Reusing the same frequencies in cells that are far enough apart while neighbouring cells use different frequencies", "Using the exact same frequency in two neighbouring cells", "Using only one frequency across an entire country", "Assigning a permanent frequency to each phone forever"],
+      "answer": 0,
+      "explain": "Neighbouring cells use different frequencies, while the same frequencies are reused in cells far enough apart."
+    },
+    {
+      "topic": "cells-and-frequency-reuse",
+      "q": "Neighbouring cells in a cellular network use the exact same frequencies.",
+      "options": ["True", "False"],
+      "answer": 1,
+      "explain": "Neighbouring cells use different frequencies to avoid interference; frequencies are only reused in distant cells."
+    },
+    {
+      "topic": "connecting-handover-and-roaming",
+      "q": "What happens first when you turn on a phone?",
+      "options": ["It searches for a suitable cellular network and talks to a nearby base station", "It connects directly to another phone across the country", "It turns off its radio equipment", "It deletes its SIM settings"],
+      "answer": 0,
+      "explain": "When switched on, the phone searches for a suitable cellular network and communicates with a nearby base station."
+    },
+    {
+      "topic": "connecting-handover-and-roaming",
+      "q": "When a phone talks to a nearby base station, what can the network determine?",
+      "options": ["Which network the phone belongs to, whether it is allowed to connect, and which resources it can use", "The user's favourite apps and photos", "The physical weight of the phone", "How bright the phone's screen is"],
+      "answer": 0,
+      "explain": "The network determines which network the phone belongs to, whether the device is allowed to connect, and which network resources it can use."
+    },
+    {
+      "topic": "connecting-handover-and-roaming",
+      "q": "What is handover (or handoff)?",
+      "options": ["Transferring an active connection between cells as the user moves", "Replacing a SIM card", "Changing from one app to another", "Turning off mobile data"],
+      "answer": 0,
+      "explain": "Handover is the transfer of an active mobile connection from one cell or base station to another as the user moves."
+    },
+    {
+      "topic": "connecting-handover-and-roaming",
+      "q": "You are on a call in a car and drive from one town to the next. What keeps the call going?",
+      "options": ["Handover between cells", "Frequency congestion", "Turning off the base station", "A femtocell inside the car"],
+      "answer": 0,
+      "explain": "As the phone moves away from one cell and toward another, handover transfers the connection without noticeably interrupting the user."
+    },
+    {
+      "topic": "connecting-handover-and-roaming",
+      "q": "What is the goal of handover?",
+      "options": ["To make the transition between cells without noticeably interrupting the user's communication", "To end the call so the user redials in the new cell", "To switch the phone to a different owner", "To reduce signal strength"],
+      "answer": 0,
+      "explain": "Handover aims to transfer the connection seamlessly without noticeably interrupting the user."
+    },
+    {
+      "topic": "connecting-handover-and-roaming",
+      "q": "You travel abroad and your phone works through a different provider. What is this called?",
+      "options": ["Roaming", "Handover", "Congestion", "Frequency reuse"],
+      "answer": 0,
+      "explain": "Roaming allows a subscription to use another operator's network outside its home network's coverage."
+    },
+    {
+      "topic": "connecting-handover-and-roaming",
+      "q": "How does roaming differ from handover?",
+      "options": ["Handover moves an active connection between cells; roaming uses another provider's cells outside your home coverage", "Handover happens abroad; roaming happens inside one room", "Handover is only for SMS; roaming is only for voice calls", "They are two names for the exact same process"],
+      "answer": 0,
+      "explain": "Handover transfers a connection between cells, whereas roaming lets a subscriber stay connected using another provider's network outside their home provider's coverage."
+    },
+    {
+      "topic": "connecting-handover-and-roaming",
+      "q": "When roaming outside your own provider's coverage area, your calls and data can keep working.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explain": "During roaming, the network arranges for another provider's cells to carry the subscriber's calls and data."
+    },
+    {
+      "topic": "coverage-and-capacity",
+      "q": "What does 'coverage' mean in a cellular network?",
+      "options": ["Whether a usable network signal can reach a device in a particular location", "How many simultaneous users a tower can handle", "How many apps are installed on a phone", "The price of a monthly mobile plan"],
+      "answer": 0,
+      "explain": "Coverage answers whether the network can reach the device with a usable signal."
+    },
+    {
+      "topic": "coverage-and-capacity",
+      "q": "What does 'capacity' mean in a cellular network?",
+      "options": ["How much simultaneous traffic and how many active users a network can serve", "The maximum distance a signal can travel in an empty desert", "The size of a phone's screen", "The number of SIM cards in a store"],
+      "answer": 0,
+      "explain": "Capacity answers whether the network can serve all the devices and traffic using it."
+    },
+    {
+      "topic": "coverage-and-capacity",
+      "q": "A stadium has a strong signal, but mobile data becomes slow when thousands of people arrive. What is the main problem?",
+      "options": ["Capacity", "Coverage", "Roaming", "Handover"],
+      "answer": 0,
+      "explain": "The stadium has good coverage, but enormous simultaneous demand exceeds capacity and causes congestion."
+    },
+    {
+      "topic": "coverage-and-capacity",
+      "q": "What is congestion in a cellular network?",
+      "options": ["Reduced network performance when demand approaches or exceeds available capacity", "When a device is completely out of signal range", "When a phone switches from 4G to Wi-Fi", "When a base station is turned off for maintenance"],
+      "answer": 0,
+      "explain": "Congestion is reduced network performance when demand approaches or exceeds available capacity."
+    },
+    {
+      "topic": "coverage-and-capacity",
+      "q": "A network with excellent coverage can never become slow or congested.",
+      "options": ["True", "False"],
+      "answer": 1,
+      "explain": "A network might have excellent coverage (strong signal) yet still become congested when many people use it at the same time."
+    },
+    {
+      "topic": "network-components-and-cell-sizes",
+      "q": "What is the primary role of a base station?",
+      "options": ["Providing the radio connection between phones and the network", "Storing every subscriber's photographs", "Creating mobile applications", "Handling billing for all external networks"],
+      "answer": 0,
+      "explain": "A base station is radio equipment that provides the wireless connection between mobile devices and the Radio Access Network."
+    },
+    {
+      "topic": "network-components-and-cell-sizes",
+      "q": "Which part of a cellular network contains the base stations and manages the wireless connection to devices?",
+      "options": ["Radio Access Network (RAN)", "Core network", "The phone's SIM card", "External Wi-Fi routers"],
+      "answer": 0,
+      "explain": "The Radio Access Network contains the base stations and coordinates radio access and wireless connections to devices."
+    },
+    {
+      "topic": "network-components-and-cell-sizes",
+      "q": "Which part of a cellular system handles functions such as authentication, mobility, routing, and connections to other networks?",
+      "options": ["The core network", "The phone display", "A single antenna", "The femtocell enclosure"],
+      "answer": 0,
+      "explain": "The core network handles authentication, mobility, routing, and connections to external networks."
+    },
+    {
+      "topic": "network-components-and-cell-sizes",
+      "q": "In what order does a connection travel from a phone to external networks?",
+      "options": ["Phone → Base station (RAN) → Core network → Other networks", "Phone → Core network → Base station (RAN) → Other networks", "Base station (RAN) → Phone → Core network → Other networks", "Other networks → Base station (RAN) → Phone → Core network"],
+      "answer": 0,
+      "explain": "The phone connects wirelessly to a base station inside the Radio Access Network, which connects to the core network and then to other networks."
+    },
+    {
+      "topic": "network-components-and-cell-sizes",
+      "q": "Which cell type provides broad outdoor coverage up to many kilometres?",
+      "options": ["Macrocell", "Microcell", "Picocell", "Femtocell"],
+      "answer": 0,
+      "explain": "A macrocell covers up to many kilometres for broad outdoor coverage."
+    },
+    {
+      "topic": "network-components-and-cell-sizes",
+      "q": "Which cell type would you expect to cover a single home or very small indoor area?",
+      "options": ["Femtocell", "Macrocell", "Microcell", "Picocell"],
+      "answer": 0,
+      "explain": "A femtocell typically covers a home or very small indoor area."
+    },
+    {
+      "topic": "network-components-and-cell-sizes",
+      "q": "Which cell type usually covers a building, office, or small public area?",
+      "options": ["Picocell", "Macrocell", "Microcell", "Femtocell"],
+      "answer": 0,
+      "explain": "A picocell usually covers a building, office, or small public area."
+    },
+    {
+      "topic": "network-components-and-cell-sizes",
+      "q": "Which cell type usually covers a smaller urban area or busy street?",
+      "options": ["Microcell", "Macrocell", "Picocell", "Femtocell"],
+      "answer": 0,
+      "explain": "A microcell usually covers a smaller urban area or busy street."
+    },
+    {
+      "topic": "network-components-and-cell-sizes",
+      "q": "Which order lists cell types from largest coverage to smallest coverage?",
+      "options": ["Macrocell → Microcell → Picocell → Femtocell", "Femtocell → Picocell → Microcell → Macrocell", "Microcell → Macrocell → Femtocell → Picocell", "Picocell → Femtocell → Macrocell → Microcell"],
+      "answer": 0,
+      "explain": "From largest to smallest: Macrocell, Microcell, Picocell, Femtocell."
+    },
+    {
+      "topic": "network-components-and-cell-sizes",
+      "q": "Why are cell-size ranges only approximate?",
+      "options": ["Terrain, buildings, frequency, antenna height, and power affect coverage", "All cells always have the exact same range", "Only the phone's battery determines cell size", "Cellular signals never interact with buildings"],
+      "answer": 0,
+      "explain": "Terrain, buildings, radio frequency, antenna height, and transmission power all affect real-world coverage."
+    }
+  ]
+}

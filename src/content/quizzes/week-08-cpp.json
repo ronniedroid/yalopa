@@ -1,0 +1,255 @@
+{
+  "title": "C++ Review",
+  "subtitle": "Variables, input-processing-output and if / else",
+  "course": "C++",
+  "week": 8,
+  "topics": {
+    "variables": "Variables",
+    "input-processing-output": "Input, processing, output",
+    "if-else-if-else": "if / else if / else"
+  },
+  "questions": [
+    {
+      "topic": "variables",
+      "q": "Which data type stores whole numbers?",
+      "options": ["int", "double", "char", "bool"],
+      "answer": 0,
+      "explain": "int stores whole numbers; double stores decimal numbers."
+    },
+    {
+      "topic": "variables",
+      "q": "Which data type should store the price 4.99?",
+      "options": ["int", "double", "char", "bool"],
+      "answer": 1,
+      "explain": "Decimal numbers use double."
+    },
+    {
+      "topic": "variables",
+      "q": "What does char grade = 'A'; store?",
+      "options": ["A single character", "A whole word", "A decimal number", "True or false"],
+      "answer": 0,
+      "explain": "char holds a single character."
+    },
+    {
+      "topic": "variables",
+      "q": "Which is a valid variable name?",
+      "options": ["2score", "my score", "total2", "return"],
+      "answer": 2,
+      "explain": "A name cannot start with a number, contain spaces or be a keyword."
+    },
+    {
+      "topic": "variables",
+      "q": "What happens when this code is compiled?",
+      "code": "int score = 10;\ncout << Score;",
+      "options": ["It prints 10", "Compile error: Score is not declared", "It prints 0", "It prints Score"],
+      "answer": 1,
+      "explain": "Names are case-sensitive, so score and Score are different."
+    },
+    {
+      "topic": "variables",
+      "q": "Which statement assigns a new value to an existing variable?",
+      "options": ["int age = 15;", "age = 16;", "int age;", "cout << age;"],
+      "answer": 1,
+      "explain": "Using = on an existing variable is an assignment."
+    },
+    {
+      "topic": "variables",
+      "q": "int age = 15; is a declaration and also an…",
+      "options": ["initialization", "comparison", "loop", "function call"],
+      "answer": 0,
+      "explain": "Giving a variable its first value when it is created is initialization."
+    },
+    {
+      "topic": "variables",
+      "q": "Which data type holds true or false?",
+      "options": ["bool", "int", "char", "double"],
+      "answer": 0,
+      "explain": "bool holds true or false."
+    },
+    {
+      "topic": "variables",
+      "q": "What is displayed?",
+      "code": "int x = 10;\nx = x + 1;\ncout << x;",
+      "options": ["10", "11", "x + 1", "Error"],
+      "answer": 1,
+      "explain": "x = x + 1 reads x (10), adds 1, and stores 11 back."
+    },
+    {
+      "topic": "variables",
+      "q": "Which type stores the text \"Ana\"?",
+      "options": ["string", "char", "int", "bool"],
+      "answer": 0,
+      "explain": "string holds text (it needs #include <string>)."
+    },
+    {
+      "topic": "input-processing-output",
+      "q": "Which line reads a value from the keyboard?",
+      "options": ["cin >> age;", "cout << age;", "cin << age;", "cout >> age;"],
+      "answer": 0,
+      "explain": "cin uses >>, cout uses <<."
+    },
+    {
+      "topic": "input-processing-output",
+      "q": "What are the three parts of most programs?",
+      "options": ["Input, processing, output", "Declare, compile, run", "Read, write, delete", "Start, middle, end"],
+      "answer": 0,
+      "explain": "Collect input, process it, display the output."
+    },
+    {
+      "topic": "input-processing-output",
+      "q": "What is displayed?",
+      "code": "cout << 7 / 2;",
+      "options": ["3", "3.5", "4", "3.0"],
+      "answer": 0,
+      "explain": "Both numbers are integers, so the decimal part is dropped."
+    },
+    {
+      "topic": "input-processing-output",
+      "q": "What is displayed?",
+      "code": "cout << 7 % 2;",
+      "options": ["3", "1", "0", "3.5"],
+      "answer": 1,
+      "explain": "% gives the remainder: 7 divided by 2 leaves 1."
+    },
+    {
+      "topic": "input-processing-output",
+      "q": "What is displayed?",
+      "code": "cout << 7 / 2.0;",
+      "options": ["3", "3.5", "4", "Error"],
+      "answer": 1,
+      "explain": "One number is a decimal, so the result keeps its decimal part."
+    },
+    {
+      "topic": "input-processing-output",
+      "q": "What is displayed?",
+      "code": "double d = 9 / 2;\ncout << d;",
+      "options": ["4", "4.5", "5", "0"],
+      "answer": 0,
+      "explain": "9 / 2 is integer division (4) before it is stored in the double."
+    },
+    {
+      "topic": "input-processing-output",
+      "q": "In the rectangle program, which line is the processing step?",
+      "options": ["double area = width * height;", "cin >> width;", "cout << \"Area: \" << area;", "double width, height;"],
+      "answer": 0,
+      "explain": "Input reads the values, processing calculates, output displays."
+    },
+    {
+      "topic": "input-processing-output",
+      "q": "What is displayed?",
+      "code": "int a = 20, b = 6;\ncout << a % b;",
+      "options": ["3", "2", "14", "120"],
+      "answer": 1,
+      "explain": "20 divided by 6 is 3 remainder 2."
+    },
+    {
+      "topic": "input-processing-output",
+      "q": "Which expression gives a decimal average of the ints a and b?",
+      "options": ["(a + b) / 2.0", "(a + b) / 2", "a + b / 2", "(a + b) % 2"],
+      "answer": 0,
+      "explain": "Dividing by 2.0 avoids integer division."
+    },
+    {
+      "topic": "input-processing-output",
+      "q": "What does cin >> a >> b; do?",
+      "options": ["Reads two values", "Prints two values", "Compares a and b", "Declares a and b"],
+      "answer": 0,
+      "explain": "It reads two values, one after the other."
+    },
+    {
+      "topic": "if-else-if-else",
+      "q": "Which operator means \"equal to\"?",
+      "options": ["==", "=", "!=", ">="],
+      "answer": 0,
+      "explain": "== compares; = assigns."
+    },
+    {
+      "topic": "if-else-if-else",
+      "q": "If x is 18, which condition is true?",
+      "options": ["x >= 18", "x > 18", "x < 18", "x != 18"],
+      "answer": 0,
+      "explain": "18 >= 18 is true because >= includes equality."
+    },
+    {
+      "topic": "if-else-if-else",
+      "q": "What happens to an if block when its condition is false?",
+      "options": ["It is skipped", "It runs anyway", "The program stops", "The condition becomes true"],
+      "answer": 0,
+      "explain": "The block is skipped and the program continues."
+    },
+    {
+      "topic": "if-else-if-else",
+      "q": "What is displayed?",
+      "code": "int x = 4;\nif (x > 5) { cout << \"A\"; }\nelse { cout << \"B\"; }",
+      "options": ["A", "B", "AB", "Nothing"],
+      "answer": 1,
+      "explain": "x > 5 is false, so the else block runs."
+    },
+    {
+      "topic": "if-else-if-else",
+      "q": "What is displayed?",
+      "code": "int mark = 85;\nif (mark >= 90) { cout << \"A\"; }\nelse if (mark >= 80) { cout << \"B\"; }\nelse if (mark >= 70) { cout << \"C\"; }\nelse { cout << \"F\"; }",
+      "options": ["A", "B", "C", "F"],
+      "answer": 1,
+      "explain": "The first true condition is mark >= 80, so B runs and the rest are skipped."
+    },
+    {
+      "topic": "if-else-if-else",
+      "q": "What is displayed?",
+      "code": "int mark = 95;\nif (mark >= 70) { cout << \"C\"; }\nelse if (mark >= 90) { cout << \"A\"; }\nelse { cout << \"F\"; }",
+      "options": ["A", "C", "F", "AC"],
+      "answer": 1,
+      "explain": "95 already satisfies mark >= 70, so the first branch runs. Order matters!"
+    },
+    {
+      "topic": "if-else-if-else",
+      "q": "What does if (x = 5) do?",
+      "options": ["Assigns 5 to x; the condition counts as true", "Checks whether x is 5", "Always shows an error message", "Makes x false"],
+      "answer": 0,
+      "explain": "= assigns. To compare, use ==."
+    },
+    {
+      "topic": "if-else-if-else",
+      "q": "In an else if chain, which branches run?",
+      "options": ["Only the first true branch", "Every true branch", "Every branch", "None"],
+      "answer": 0,
+      "explain": "The first true branch runs and the rest are skipped."
+    },
+    {
+      "topic": "if-else-if-else",
+      "q": "What does the final else handle?",
+      "options": ["Every value not matched earlier", "Only the value 0", "Only negative values", "Nothing"],
+      "answer": 0,
+      "explain": "It catches everything the earlier conditions did not match."
+    },
+    {
+      "topic": "if-else-if-else",
+      "q": "What is displayed?",
+      "code": "int x = 2;\nif (x > 5) { cout << \"A\"; }\ncout << \"B\";",
+      "options": ["A", "B", "AB", "Nothing"],
+      "answer": 1,
+      "explain": "The if block is skipped, but cout << \"B\"; is outside it and always runs."
+    },
+    {
+      "topic": "if-else-if-else",
+      "q": "Which condition tests whether n is even?",
+      "options": ["n % 2 == 0", "n / 2 == 0", "n % 2 = 0", "n == 2"],
+      "answer": 0,
+      "explain": "An even number leaves remainder 0 when divided by 2."
+    },
+    {
+      "topic": "if-else-if-else",
+      "q": "Which operator means \"not equal to\"?",
+      "options": ["!=", "==", "<>", "=!"],
+      "answer": 0,
+      "explain": "!= is the not-equal operator."
+    },
+    {
+      "topic": "if-else-if-else",
+      "q": "The order of the conditions in an else if chain does not matter.",
+      "options": ["True", "False"],
+      "answer": 1,
+      "explain": "Conditions are checked top to bottom and the first true one wins, so order matters."
+    }
+  ]
+}

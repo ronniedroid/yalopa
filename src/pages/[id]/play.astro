@@ -1,0 +1,23 @@
+---
+import Base from '../../layouts/Base.astro';
+import { allQuizzes, embedJson } from '../../lib/quizzes';
+
+export async function getStaticPaths() {
+  const quizzes = await allQuizzes();
+  return quizzes.map((quiz) => ({ params: { id: quiz.id }, props: { quiz } }));
+}
+
+const { quiz } = Astro.props;
+---
+<Base title={quiz.data.title} description={quiz.data.subtitle}>
+  <div id="app" data-view="play" data-id={quiz.id}>
+    <h1>{quiz.data.title}</h1>
+    {quiz.data.subtitle && <p class="mut">{quiz.data.subtitle}</p>}
+    <noscript><p>This quiz needs JavaScript.</p></noscript>
+  </div>
+  <script type="application/json" id="quiz-data" set:html={embedJson(quiz.data)} />
+  <script>
+    import { mount } from '../../scripts/app';
+    mount();
+  </script>
+</Base>

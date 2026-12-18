@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mobile Technology Review Game</title>
+<style>
+:root{--bg:#f4f7fb;--fg:#14213d;--card:#fff;--mut:#5b6b85;--line:#d5deea;--acc:#1368ce;--ok:#26890c;--bad:#c62828;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1728;--fg:#eaf0fa;--card:#1a2540;--mut:#9fb0cc;--line:#2d3b5c;--acc:#5aa2ff;--ok:#5fcf3f;--bad:#ff6b6b}}
+:root[data-theme="dark"]{--bg:#0f1728;--fg:#eaf0fa;--card:#1a2540;--mut:#9fb0cc;--line:#2d3b5c;--acc:#5aa2ff;--ok:#5fcf3f;--bad:#ff6b6b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:2rem;margin:.2em 0}h2{margin:.2em 0}.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 220px}
+button,select,input{font:inherit;border-radius:10px;border:1px solid var(--line);padding:10px 14px;background:var(--card);color:var(--fg);max-width:100%}
+button{cursor:pointer;background:var(--acc);color:#fff;border:0;font-weight:700}button.alt{background:var(--card);color:var(--fg);border:1px solid var(--line)}
+label{display:block;margin:8px 0;font-size:.9rem;color:var(--mut)}label select,label input{display:block;width:100%;margin-top:4px;color:var(--fg)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--acc);transition:width .1s linear}
+.q{font-size:1.5rem;font-weight:700;margin:10px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;min-height:72px;font-size:1.1rem;color:#fff}
+.c0{background:#e21b3c}.c1{background:#1368ce}.c2{background:#b07800}.c3{background:#26890c}
+.opt.dim{opacity:.35}.opt.right{outline:5px solid var(--ok)}.opt.wrong{outline:5px solid var(--bad)}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--line);font-size:.8rem;margin-right:6px}
+.teams{display:flex;gap:8px;flex-wrap:wrap}.team{flex:1 1 120px;padding:8px 12px;border-radius:10px;background:var(--card);border:2px solid var(--line)}.team.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 15%,var(--card))}.team b{font-size:1.4rem;display:block}
+.good{color:var(--ok)}.badc{color:var(--bad)}
+</style></head><body><div id="app"></div>
+<script>
+// Question bank: [unit (0 = both units), question, options, index of correct option, explanation]
+const Q=[
+[1,'Mobile technology lets people use computing and communication…',['only at a desk','while moving from place to place','only when plugged in','without any software'],1,'It is technology that allows computing and communication while moving.'],
+[1,'A device is mobile simply because it is small.',['True','False'],1,'Small is not the same as mobile: a mobile device must operate while its user moves.'],
+[1,'Which is a typical mobile device?',['Desktop on an office desk','Smartwatch','Wall-mounted monitor','Fixed printer'],1,'Smartphones, tablets, smartwatches and hotspots are mobile; a desktop normally stays put.'],
+[1,'How is information sent without a physical cable?',['Through electromagnetic waves','Through the battery','Through the storage','Through the screen'],0,'Wireless communication transmits information through electromagnetic waves.'],
+[1,'Android and iOS belong to which layer?',['Applications','Operating System & APIs','Mobile Hardware','Communication Networks'],1,'Android, iOS and system services form the OS & APIs layer.'],
+[1,'Which layer holds the CPU, memory, sensors and wireless radios?',['Applications','Operating System & APIs','Mobile Hardware','Communication Networks'],2,'Mobile hardware: CPU, memory, sensors and wireless radios.'],
+[1,'In the layer model, each layer depends on…',['the layers below it','the layers above it','no other layer','the battery only'],0,'Each layer depends on the layers below it.'],
+[1,'A mobile phone automatically means Internet access.',['True','False'],1,'A phone can use Bluetooth, Wi-Fi or a cellular network, so there are several paths.'],
+[1,'Which path goes through a cell tower and a core network?',['Cellular','Wi-Fi','Bluetooth','Wired USB'],0,'Cellular: phone → cell tower → core network → Internet.'],
+[1,'Which is an advantage of mobile technology?',['Accepting payments wirelessly','No training needed','Devices are always cheap','Data is always safe'],0,'Wireless payments are one listed advantage.'],
+[1,'Staff needing instruction on new technology is which disadvantage?',['Training','Cost','Security','Speed'],0,'Staff and users may need instruction to use new technology well.'],
+[1,'Who pioneered early wireless telegraphy in the 1890s?',['Tesla and Marconi','Edison and Bell','Jobs and Wozniak','Gates and Allen'],0,'Tesla and Marconi. The first commercial cellular service followed in 1983, in Chicago.'],
+[2,'Inside the glass, a smartphone is a complete…',['computer','landline phone','television','radio only'],0,'A smartphone may look like a simple screen, but inside it is a complete computer.'],
+[2,'Which component carries out an app’s instructions?',['CPU','Battery','Proximity sensor','Display'],0,'The CPU executes instructions.'],
+[2,'Application → ? → CPU → Results. What fills the gap?',['Instructions','Sensors','Storage','Cell tower'],0,'Applications are made of instructions that tell the processor what to do.'],
+[2,'What normally happens to RAM contents when power is lost?',['They are lost','They are always kept','They move to storage automatically','They go to the display'],0,'RAM is fast, temporary working memory.'],
+[2,'Which component keeps photos, apps and the OS for longer?',['Storage','RAM','Magnetometer','Speaker'],0,'Storage keeps data for longer.'],
+[2,'Where does a running app keep the data it is using right now?',['RAM','Storage only','Battery','Accelerometer'],0,'Running applications need RAM for the data they currently use.'],
+[2,'Which can all use a lot of battery?',['Display, processor, cameras, radios','Only the speaker','Only storage','Only sensors'],0,'That is why mobile hardware is designed with power efficiency in mind.'],
+[2,'Which sensor can help adjust screen brightness?',['Ambient light sensor','Magnetometer','Accelerometer','Proximity sensor'],0,'The ambient light sensor helps adjust brightness; the accelerometer detects movement.'],
+[2,'Which of these is NOT a sensor?',['Gyroscope','Proximity sensor','Magnetometer','Bluetooth radio'],3,'Bluetooth is a wireless radio system, not a sensor.'],
+[2,'Which group has only wireless radio systems?',['Cellular, Wi-Fi, Bluetooth','Gyroscope, Cellular, NFC','RAM, Wi-Fi, NFC','CPU, Bluetooth, GNSS'],0,'Cellular, Wi-Fi, Bluetooth, GNSS and NFC are separate radio systems.'],
+[2,'A phone has one universal wireless connection.',['True','False'],1,'It has several specialised systems, each for a different purpose.'],
+[2,'Best description of a smartphone?',['A small general-purpose computer with many communication systems and sensors','A single-purpose telephone','A large server','A screen with no processor'],0,'That is the key idea of Unit 2.'],
+[0,'Which hardware lets one phone use Wi-Fi, Bluetooth and cellular?',['Wireless radios','Ambient light sensor','Display','RAM'],0,'Several radios, each for a different purpose, give the phone its different paths.'],
+[0,'A small device with no battery and no wireless connection is truly mobile.',['True','False'],1,'Mobility needs portable power and wireless communication.']
+];
+const $=s=>document.querySelector(s),app=$('#app'),SH=['▲','◆','●','■'];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let S={},timer=null;
+function home(){clearInterval(timer);app.innerHTML=`<h1>📱 Mobile Technology Review</h1><p class="mut">Units 1 and 2 · review game and quiz</p>
+<div class="row"><div class="card"><h2>👥 Team game</h2><p>One screen for the whole class. Teams take turns; a wrong answer can be stolen by the next team.</p><button onclick="setup('team')">Set up teams</button></div>
+<div class="card"><h2>🧑 Solo quiz</h2><p>Each student plays on their own device. Correct answers and streaks earn points.</p><button onclick="setup('solo')">Start solo quiz</button></div></div>`}
+function setup(m){const t=m=='team';app.innerHTML=`<h1>${t?'Team game':'Solo quiz'}</h1><div class="card"><div class="row">
+${t?'<label>Teams<select id="nt"><option>2<option selected>3<option>4<option>5</select></label>':'<label>Your name<input id="nm" placeholder="Name" maxlength="30"></label>'}
+<label>Topics<select id="un"><option value="9">Units 1 and 2<option value="1">Unit 1 only<option value="2">Unit 2 only</select></label>
+<label>Questions<select id="nq"><option>10<option selected>15<option>20<option>26</select></label>
+</div>
+${t?'':'<label>Mode<select id="rv"><option value="1">Review: explanation after every answer<option value="0">Quiz: explanations at the end</select></label>'}
+<button onclick="start('${m}')">Start</button> <button class="alt" onclick="home()">Back</button></div>`}
+function start(m){const u=+$('#un').value,pool=Q.filter(x=>u==9||x[0]==u),n=Math.min(+$('#nq').value,pool.length);
+const qs=shuf(pool).slice(0,n).map(([w,q,o,a,e])=>{if(o.length<4)return{q,o,a,e};const ix=shuf([0,1,2,3]);return{q,o:ix.map(i=>o[i]),a:ix.indexOf(a),e}});
+S={m,qs,i:0,log:[],score:0,streak:0,best:0};
+if(m=='team'){const nt=+$('#nt').value;S.teams=Array.from({length:nt},(_,k)=>({n:'Team '+(k+1),s:0}))}
+else{S.name=$('#nm').value.trim()||'Player';S.rv=$('#rv').value=='1'}
+play()}
+function play(){const q=S.qs[S.i];S.locked=false;
+if(S.m=='team'){S.turn=S.i%S.teams.length;S.first=S.turn;S.steal=false}
+app.innerHTML=`<div class="mut">Question ${S.i+1} of ${S.qs.length}</div>
+${S.m=='team'?`<div class="teams" id="tm"></div><p id="who"></p>`:`<div class="mut">Score <b>${S.score}</b> · Streak ${S.streak}</div>`}
+<div class="q">${esc(q.q)}</div><div class="opts">${q.o.map((o,i)=>`<button class="opt c${q.o.length==2?i+(i?0:0):i}" onclick="pick(${i})"><b>${SH[i]}</b> ${esc(o)}</button>`).join('')}</div><div id="fb"></div>`;
+teams()}
+function teams(){if(S.m!='team')return;$('#tm').innerHTML=S.teams.map((t,k)=>`<div class="team ${k==S.turn?'on':''}">${esc(t.n)}<b>${t.s}</b></div>`).join('');
+$('#who').innerHTML=S.steal?`🔁 Steal chance for <b>${esc(S.teams[S.turn].n)}</b> (50 points)`:`🎯 <b>${esc(S.teams[S.turn].n)}</b> to answer (100 points)`}
+function pick(i){if(S.locked)return;const q=S.qs[S.i],ok=i==q.a;
+if(S.m=='team'){const t=S.teams[S.turn];if(ok){t.s+=S.steal?50:100;return reveal(i,`✅ ${esc(t.n)} scores ${S.steal?50:100}!`)}
+if(!S.steal&&S.teams.length>1){S.steal=true;S.turn=(S.turn+1)%S.teams.length;teams();document.querySelectorAll('.opt')[i]?.classList.add('dim');document.querySelectorAll('.opt')[i]?.setAttribute('disabled','');return}
+return reveal(i,'❌ Nobody got it.')}
+let pts=0;if(ok){S.streak++;S.best=Math.max(S.best,S.streak);pts=1000+Math.min(250,50*(S.streak-1));S.score+=pts}else S.streak=0;
+S.log.push({q,i,ok});if(S.rv)return reveal(i,ok?`✅ +${pts} points`:'❌ Not quite');
+S.locked=true;clearInterval(timer);next()}
+function reveal(i,msg){S.locked=true;clearInterval(timer);const q=S.qs[S.i];
+document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k==q.a)b.classList.add('right');else if(k==i)b.classList.add('wrong');else b.classList.add('dim')});
+$('#fb').innerHTML=`<div class="card"><h2>${msg}</h2><p>${esc(q.e)}</p><button onclick="next()">${S.i+1<S.qs.length?'Next question':'See results'}</button></div>`;
+if(S.m=='team')teams()}
+function next(){S.i++;S.i<S.qs.length?play():end()}
+function end(){clearInterval(timer);if(S.m=='team'){const r=[...S.teams].sort((a,b)=>b.s-a.s);
+app.innerHTML=`<h1>🏆 Final scores</h1>${r.map((t,k)=>`<div class="card"><h2>${['🥇','🥈','🥉'][k]||'🎖️'} ${esc(t.n)}: ${t.s} points</h2></div>`).join('')}<button onclick="home()">Play again</button>`;return}
+const c=S.log.filter(x=>x.ok).length,n=S.qs.length,p=c/n*100,rank=p>=90?'Network Master':p>=70?'Signal Pro':p>=50?'Connected':'Warming up',miss=S.log.filter(x=>!x.ok);
+const code=`Mobile Technology review | ${S.name} | ${S.score} pts | ${c}/${n} correct | ${new Date().toLocaleDateString()}`;
+app.innerHTML=`<h1>🏁 ${esc(S.name)}, you are a ${rank}!</h1><div class="card"><h2>${S.score} points</h2><p>${c} of ${n} correct · best streak ${S.best}</p>
+<p class="mut">Result code (show your teacher):</p><input readonly style="width:100%" value="${esc(code)}" onclick="this.select()"></div>
+<h2>${miss.length?'Review these':'Perfect round! 🎉'}</h2>${miss.map(x=>`<div class="card"><b>${esc(x.q.q)}</b><p class="good">✔ ${esc(x.q.o[x.q.a])}</p><p class="mut">${esc(x.q.e)}</p></div>`).join('')}<button onclick="home()">Play again</button>`}
+home();
+</script></body></html>

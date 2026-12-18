@@ -1,0 +1,221 @@
+{
+  "title": "Mobile Communication Review",
+  "subtitle": "Unit 3",
+  "course": "Mobile Technology",
+  "week": 9,
+  "topics": {
+    "signals-and-encoding": "Signals and encoding",
+    "radio-waves-and-frequency": "Radio waves and frequency",
+    "transmitter-receiver-antenna": "Transmitter, receiver, antenna",
+    "networks": "Networks"
+  },
+  "questions": [
+    {
+      "topic": "signals-and-encoding",
+      "q": "Information can be represented as…",
+      "options": ["signals that travel through the air", "only printed letters", "physical cables only", "batteries"],
+      "answer": 0,
+      "explain": "Information can be represented as signals and transmitted through the air."
+    },
+    {
+      "topic": "signals-and-encoding",
+      "q": "What does a phone do with information before it is sent wirelessly?",
+      "options": ["Converts it into signals using its radio system", "Sends the letters directly through the air", "Stores it in RAM only", "Deletes it"],
+      "answer": 0,
+      "explain": "The phone converts information into signals using its radio system."
+    },
+    {
+      "topic": "signals-and-encoding",
+      "q": "You send “Hello!”. What does the phone transmit through the air?",
+      "options": ["A signal that represents the data", "The letters H-e-l-l-o", "The screen image", "The battery charge"],
+      "answer": 0,
+      "explain": "The phone does not transmit the letters directly: the message becomes data, then a signal."
+    },
+    {
+      "topic": "signals-and-encoding",
+      "q": "Which is the correct order for sending “Hello!”?",
+      "options": ["Typed text → digital data → encoded signal → radio transmission", "Encoded signal → typed text → radio transmission → digital data", "Radio transmission → digital data → typed text → encoded signal", "Digital data → radio transmission → typed text → encoded signal"],
+      "answer": 0,
+      "explain": "Text becomes digital data, the data is encoded into a signal, and the signal is transmitted."
+    },
+    {
+      "topic": "signals-and-encoding",
+      "q": "What does the receiving system do with the received signal?",
+      "options": ["Decodes it back into data", "Encodes it again", "Ignores it", "Turns it into battery charge"],
+      "answer": 0,
+      "explain": "The receiving system performs the reverse process: received signal → decoded data → “Hello!”."
+    },
+    {
+      "topic": "signals-and-encoding",
+      "q": "Encoding means…",
+      "options": ["converting data into a signal for transmission", "converting a signal back into data", "storing data in RAM", "finding the destination"],
+      "answer": 0,
+      "explain": "The sender encodes data into a signal; the receiver decodes it."
+    },
+    {
+      "topic": "signals-and-encoding",
+      "q": "The sender performs the decoding step.",
+      "options": ["True", "False"],
+      "answer": 1,
+      "explain": "The sender encodes; the receiver decodes."
+    },
+    {
+      "topic": "radio-waves-and-frequency",
+      "q": "Wireless communication uses…",
+      "options": ["electromagnetic waves", "sound waves only", "light bulbs", "cables"],
+      "answer": 0,
+      "explain": "Wireless communication uses electromagnetic waves."
+    },
+    {
+      "topic": "radio-waves-and-frequency",
+      "q": "What is a radio wave?",
+      "options": ["An electromagnetic wave used to carry information through the air", "A wire inside the phone", "A type of battery", "A sensor"],
+      "answer": 0,
+      "explain": "Radio waves travel through the air and carry information."
+    },
+    {
+      "topic": "radio-waves-and-frequency",
+      "q": "Frequency is…",
+      "options": ["the number of wave cycles per second", "the length of a cable", "the size of an antenna", "the amount of data stored"],
+      "answer": 0,
+      "explain": "Frequency is the number of wave cycles per second."
+    },
+    {
+      "topic": "radio-waves-and-frequency",
+      "q": "In which unit is frequency measured?",
+      "options": ["Hertz", "Bytes", "Volts", "Pixels"],
+      "answer": 0,
+      "explain": "Frequency is measured in hertz."
+    },
+    {
+      "topic": "radio-waves-and-frequency",
+      "q": "Different wireless systems use…",
+      "options": ["different frequency ranges", "exactly the same frequency", "no frequencies", "only cables"],
+      "answer": 0,
+      "explain": "Cellular networks, Wi-Fi, Bluetooth and others use different radio technologies and frequency bands."
+    },
+    {
+      "topic": "radio-waves-and-frequency",
+      "q": "Cellular networks, Wi-Fi and Bluetooth all use the same radio technology.",
+      "options": ["True", "False"],
+      "answer": 1,
+      "explain": "They operate using different radio technologies and frequency bands."
+    },
+    {
+      "topic": "transmitter-receiver-antenna",
+      "q": "Communication usually requires…",
+      "options": ["both sides to send and receive", "only sending", "only receiving", "no hardware"],
+      "answer": 0,
+      "explain": "Both sides need to be able to send and receive information."
+    },
+    {
+      "topic": "transmitter-receiver-antenna",
+      "q": "Which hardware prepares information as a signal and sends it through an antenna?",
+      "options": ["Transmitter", "Receiver", "Display", "Battery"],
+      "answer": 0,
+      "explain": "That is the job of the transmitter."
+    },
+    {
+      "topic": "transmitter-receiver-antenna",
+      "q": "Which hardware detects an incoming signal and converts it into usable information?",
+      "options": ["Receiver", "Transmitter", "Speaker", "Storage"],
+      "answer": 0,
+      "explain": "That is the job of the receiver."
+    },
+    {
+      "topic": "transmitter-receiver-antenna",
+      "q": "What does the antenna do?",
+      "options": ["Interacts with electromagnetic waves so the phone can transmit or receive", "Stores photos", "Powers the display", "Measures movement"],
+      "answer": 0,
+      "explain": "The antenna lets the phone interact with electromagnetic waves."
+    },
+    {
+      "topic": "transmitter-receiver-antenna",
+      "q": "Why may a modern phone have several antennas?",
+      "options": ["It supports many wireless technologies and frequency bands", "Each app needs its own antenna", "To make the battery last longer", "Antennas replace the CPU"],
+      "answer": 0,
+      "explain": "Multiple antennas support many wireless technologies and frequency bands."
+    },
+    {
+      "topic": "transmitter-receiver-antenna",
+      "q": "Which part works together with the antenna to transmit and receive signals?",
+      "options": ["The radio circuitry", "The ambient light sensor", "The speaker", "The storage"],
+      "answer": 0,
+      "explain": "The phone’s radio circuitry works with the antenna."
+    },
+    {
+      "topic": "transmitter-receiver-antenna",
+      "q": "Which list contains the parts a phone needs for wireless communication?",
+      "options": ["Transmitter, receiver, antennas, processing hardware", "Display, speaker, camera", "RAM, storage, battery", "Gyroscope, magnetometer, proximity sensor"],
+      "answer": 0,
+      "explain": "These systems work together."
+    },
+    {
+      "topic": "networks",
+      "q": "Two distant phones normally exchange information through…",
+      "options": ["a communication network", "a direct phone-to-phone radio link", "a USB cable", "the battery"],
+      "answer": 0,
+      "explain": "Not through a direct radio link, but through a communication network."
+    },
+    {
+      "topic": "networks",
+      "q": "Why is radio alone not enough to call someone across the country?",
+      "options": ["The phone also needs a network to connect, identify itself, find the destination and deliver the information", "Radio cannot carry information", "Phones have no antennas", "Calls do not use signals"],
+      "answer": 0,
+      "explain": "Radio only solves part of the problem: the network does the rest."
+    },
+    {
+      "topic": "networks",
+      "q": "Which is NOT one of the things a phone needs to do for a long-distance call?",
+      "options": ["Charge its battery", "Connect to a nearby network", "Identify itself", "Find the destination"],
+      "answer": 0,
+      "explain": "The list: connect, identify itself, send, find the destination, deliver, receive the response."
+    },
+    {
+      "topic": "networks",
+      "q": "Which need comes first in a long-distance call?",
+      "options": ["Connect to a nearby network", "Deliver the information", "Receive the response", "Find the destination"],
+      "answer": 0,
+      "explain": "The phone first connects to a nearby network."
+    },
+    {
+      "topic": "networks",
+      "q": "In a call through a network, information travels…",
+      "options": ["in both directions", "only from Phone A to Phone B", "only from Phone B to Phone A", "only inside the phone"],
+      "answer": 0,
+      "explain": "The arrows show information travelling in both directions."
+    },
+    {
+      "topic": "networks",
+      "q": "Wireless communication provides…",
+      "options": ["the connection between the device and the network", "the whole communication system by itself", "power for the device", "storage for apps"],
+      "answer": 0,
+      "explain": "Wireless communication connects the device to the network."
+    },
+    {
+      "topic": "networks",
+      "q": "Radio solves the whole communication problem.",
+      "options": ["True", "False"],
+      "answer": 1,
+      "explain": "The network then provides the larger communication system."
+    },
+    {
+      "q": "In the layer model from Unit 1, wireless technologies connect the device to…",
+      "options": ["communication networks", "applications", "the battery", "sensors"],
+      "answer": 0,
+      "explain": "Wireless technologies connect to communication networks."
+    },
+    {
+      "q": "Which Unit 2 component communicates wirelessly?",
+      "options": ["Wireless radios", "Ambient light sensor", "Storage", "Display"],
+      "answer": 0,
+      "explain": "Phones contain several radio systems, each for a different purpose."
+    },
+    {
+      "q": "A phone uses cellular. After the cell tower, where does the information go?",
+      "options": ["The core network", "A nearby Bluetooth device", "The gyroscope", "The battery"],
+      "answer": 0,
+      "explain": "Cellular: phone → cell tower → core network → Internet."
+    }
+  ]
+}

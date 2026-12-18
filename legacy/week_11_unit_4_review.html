@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cellular Networks Review Game</title>
+<style>
+:root{--bg:#f4f7fb;--fg:#14213d;--card:#fff;--mut:#5b6b85;--line:#d5deea;--acc:#1368ce;--ok:#26890c;--bad:#c62828;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1728;--fg:#eaf0fa;--card:#1a2540;--mut:#9fb0cc;--line:#2d3b5c;--acc:#5aa2ff;--ok:#5fcf3f;--bad:#ff6b6b}}
+:root[data-theme="dark"]{--bg:#0f1728;--fg:#eaf0fa;--card:#1a2540;--mut:#9fb0cc;--line:#2d3b5c;--acc:#5aa2ff;--ok:#5fcf3f;--bad:#ff6b6b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+#app{max-width:1000px;margin:0 auto;padding:16px}
+h1{font-size:2rem;margin:.2em 0}h2{margin:.2em 0}.mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 220px}
+button,select,input{font:inherit;border-radius:10px;border:1px solid var(--line);padding:10px 14px;background:var(--card);color:var(--fg);max-width:100%}
+button{cursor:pointer;background:var(--acc);color:#fff;border:0;font-weight:700}button.alt{background:var(--card);color:var(--fg);border:1px solid var(--line)}
+label{display:block;margin:8px 0;font-size:.9rem;color:var(--mut)}label select,label input{display:block;width:100%;margin-top:4px;color:var(--fg)}
+.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin:8px 0}.bar i{display:block;height:100%;background:var(--acc);transition:width .1s linear}
+.q{font-size:1.5rem;font-weight:700;margin:10px 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:700px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;min-height:72px;font-size:1.1rem;color:#fff}
+.c0{background:#e21b3c}.c1{background:#1368ce}.c2{background:#b07800}.c3{background:#26890c}
+.opt.dim{opacity:.35}.opt.right{outline:5px solid var(--ok)}.opt.wrong{outline:5px solid var(--bad)}
+.tag{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--line);font-size:.8rem;margin-right:6px}
+.teams{display:flex;gap:8px;flex-wrap:wrap}.team{flex:1 1 120px;padding:8px 12px;border-radius:10px;background:var(--card);border:2px solid var(--line)}.team.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 15%,var(--card))}.team b{font-size:1.4rem;display:block}
+.good{color:var(--ok)}.badc{color:var(--bad)}
+</style></head><body><div id="app"></div>
+<script>
+// Question bank (Unit 4: Cellular Networks only):
+// [topic (1 cells & frequency reuse, 2 connecting, handover & roaming, 3 coverage & capacity, 4 network components & cell sizes), question, options, index of correct option, explanation]
+const Q=[
+  [1, "What is a cell in a cellular network?", ["A geographical coverage area served by a base station", "A battery inside a mobile phone", "The complete Internet", "A type of application permission"], 0, "A cell is a geographical coverage area served by a base station in a cellular network."],
+  [1, "How does a cellular network cover a large geographical area?", ["By dividing the area into smaller cells placed side by side", "By using one giant tower for the whole country", "By connecting every phone with cables", "By removing all base stations"], 0, "A cellular network divides a large geographical area into smaller coverage areas called cells."],
+  [1, "Cells are often drawn as hexagons in diagrams. What is true about real cells?", ["Real cells overlap and have irregular shapes", "Real cells are exact geometric hexagons", "Real cells never touch or overlap", "Real cells are always perfect squares"], 0, "The hexagon is only a teaching model; real coverage is irregular and real cells overlap."],
+  [1, "Why do cellular networks divide a large region into cells?", ["To manage limited radio resources efficiently and reuse frequencies without major interference", "To prevent subscribers from moving", "To remove the need for antennas", "To make every cell use a unique mobile operating system"], 0, "Radio spectrum is limited; dividing into cells prevents widespread interference and allows frequency reuse."],
+  [1, "What major problem would happen if every phone in a huge area used the same radio resources without coordination?", ["Interference would become a major problem", "Phones would lose their stored photos", "Batteries would never charge", "Screens would turn off"], 0, "Without coordination across the limited radio spectrum, interference becomes a major problem."],
+  [1, "What is frequency reuse?", ["Reusing the same frequencies in cells that are far enough apart while neighbouring cells use different frequencies", "Using the exact same frequency in two neighbouring cells", "Using only one frequency across an entire country", "Assigning a permanent frequency to each phone forever"], 0, "Neighbouring cells use different frequencies, while the same frequencies are reused in cells far enough apart."],
+  [1, "Neighbouring cells in a cellular network use the exact same frequencies.", ["True", "False"], 1, "Neighbouring cells use different frequencies to avoid interference; frequencies are only reused in distant cells."],
+  [2, "What happens first when you turn on a phone?", ["It searches for a suitable cellular network and talks to a nearby base station", "It connects directly to another phone across the country", "It turns off its radio equipment", "It deletes its SIM settings"], 0, "When switched on, the phone searches for a suitable cellular network and communicates with a nearby base station."],
+  [2, "When a phone talks to a nearby base station, what can the network determine?", ["Which network the phone belongs to, whether it is allowed to connect, and which resources it can use", "The user's favourite apps and photos", "The physical weight of the phone", "How bright the phone's screen is"], 0, "The network determines which network the phone belongs to, whether the device is allowed to connect, and which network resources it can use."],
+  [2, "What is handover (or handoff)?", ["Transferring an active connection between cells as the user moves", "Replacing a SIM card", "Changing from one app to another", "Turning off mobile data"], 0, "Handover is the transfer of an active mobile connection from one cell or base station to another as the user moves."],
+  [2, "You are on a call in a car and drive from one town to the next. What keeps the call going?", ["Handover between cells", "Frequency congestion", "Turning off the base station", "A femtocell inside the car"], 0, "As the phone moves away from one cell and toward another, handover transfers the connection without noticeably interrupting the user."],
+  [2, "What is the goal of handover?", ["To make the transition between cells without noticeably interrupting the user's communication", "To end the call so the user redials in the new cell", "To switch the phone to a different owner", "To reduce signal strength"], 0, "Handover aims to transfer the connection seamlessly without noticeably interrupting the user."],
+  [2, "You travel abroad and your phone works through a different provider. What is this called?", ["Roaming", "Handover", "Congestion", "Frequency reuse"], 0, "Roaming allows a subscription to use another operator's network outside its home network's coverage."],
+  [2, "How does roaming differ from handover?", ["Handover moves an active connection between cells; roaming uses another provider's cells outside your home coverage", "Handover happens abroad; roaming happens inside one room", "Handover is only for SMS; roaming is only for voice calls", "They are two names for the exact same process"], 0, "Handover transfers a connection between cells, whereas roaming lets a subscriber stay connected using another provider's network outside their home provider's coverage."],
+  [2, "When roaming outside your own provider's coverage area, your calls and data can keep working.", ["True", "False"], 0, "During roaming, the network arranges for another provider's cells to carry the subscriber's calls and data."],
+  [3, "What does 'coverage' mean in a cellular network?", ["Whether a usable network signal can reach a device in a particular location", "How many simultaneous users a tower can handle", "How many apps are installed on a phone", "The price of a monthly mobile plan"], 0, "Coverage answers whether the network can reach the device with a usable signal."],
+  [3, "What does 'capacity' mean in a cellular network?", ["How much simultaneous traffic and how many active users a network can serve", "The maximum distance a signal can travel in an empty desert", "The size of a phone's screen", "The number of SIM cards in a store"], 0, "Capacity answers whether the network can serve all the devices and traffic using it."],
+  [3, "A stadium has a strong signal, but mobile data becomes slow when thousands of people arrive. What is the main problem?", ["Capacity", "Coverage", "Roaming", "Handover"], 0, "The stadium has good coverage, but enormous simultaneous demand exceeds capacity and causes congestion."],
+  [3, "What is congestion in a cellular network?", ["Reduced network performance when demand approaches or exceeds available capacity", "When a device is completely out of signal range", "When a phone switches from 4G to Wi-Fi", "When a base station is turned off for maintenance"], 0, "Congestion is reduced network performance when demand approaches or exceeds available capacity."],
+  [3, "A network with excellent coverage can never become slow or congested.", ["True", "False"], 1, "A network might have excellent coverage (strong signal) yet still become congested when many people use it at the same time."],
+  [4, "What is the primary role of a base station?", ["Providing the radio connection between phones and the network", "Storing every subscriber's photographs", "Creating mobile applications", "Handling billing for all external networks"], 0, "A base station is radio equipment that provides the wireless connection between mobile devices and the Radio Access Network."],
+  [4, "Which part of a cellular network contains the base stations and manages the wireless connection to devices?", ["Radio Access Network (RAN)", "Core network", "The phone's SIM card", "External Wi-Fi routers"], 0, "The Radio Access Network contains the base stations and coordinates radio access and wireless connections to devices."],
+  [4, "Which part of a cellular system handles functions such as authentication, mobility, routing, and connections to other networks?", ["The core network", "The phone display", "A single antenna", "The femtocell enclosure"], 0, "The core network handles authentication, mobility, routing, and connections to external networks."],
+  [4, "In what order does a connection travel from a phone to external networks?", ["Phone → Base station (RAN) → Core network → Other networks", "Phone → Core network → Base station (RAN) → Other networks", "Base station (RAN) → Phone → Core network → Other networks", "Other networks → Base station (RAN) → Phone → Core network"], 0, "The phone connects wirelessly to a base station inside the Radio Access Network, which connects to the core network and then to other networks."],
+  [4, "Which cell type provides broad outdoor coverage up to many kilometres?", ["Macrocell", "Microcell", "Picocell", "Femtocell"], 0, "A macrocell covers up to many kilometres for broad outdoor coverage."],
+  [4, "Which cell type would you expect to cover a single home or very small indoor area?", ["Femtocell", "Macrocell", "Microcell", "Picocell"], 0, "A femtocell typically covers a home or very small indoor area."],
+  [4, "Which cell type usually covers a building, office, or small public area?", ["Picocell", "Macrocell", "Microcell", "Femtocell"], 0, "A picocell usually covers a building, office, or small public area."],
+  [4, "Which cell type usually covers a smaller urban area or busy street?", ["Microcell", "Macrocell", "Picocell", "Femtocell"], 0, "A microcell usually covers a smaller urban area or busy street."],
+  [4, "Which order lists cell types from largest coverage to smallest coverage?", ["Macrocell → Microcell → Picocell → Femtocell", "Femtocell → Picocell → Microcell → Macrocell", "Microcell → Macrocell → Femtocell → Picocell", "Picocell → Femtocell → Macrocell → Microcell"], 0, "From largest to smallest: Macrocell, Microcell, Picocell, Femtocell."],
+  [4, "Why are cell-size ranges only approximate?", ["Terrain, buildings, frequency, antenna height, and power affect coverage", "All cells always have the exact same range", "Only the phone's battery determines cell size", "Cellular signals never interact with buildings"], 0, "Terrain, buildings, radio frequency, antenna height, and transmission power all affect real-world coverage."]
+];
+
+const $=s=>document.querySelector(s),app=$('#app'),SH=['▲','◆','●','■'];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let S={},timer=null;
+function home(){clearInterval(timer);app.innerHTML=`<h1>📶 Cellular Networks Review</h1><p class="mut">Unit 4 · review game and quiz</p>
+<div class="row"><div class="card"><h2>👥 Team game</h2><p>One screen for the whole class. Teams take turns; a wrong answer can be stolen by the next team.</p><button onclick="setup('team')">Set up teams</button></div>
+<div class="card"><h2>🧑 Solo quiz</h2><p>Each student plays on their own device. Correct answers and streaks earn points.</p><button onclick="setup('solo')">Start solo quiz</button></div></div>`}
+function setup(m){const t=m=='team';app.innerHTML=`<h1>${t?'Team game':'Solo quiz'}</h1><div class="card"><div class="row">
+${t?'<label>Teams<select id="nt"><option>2<option selected>3<option>4<option>5</select></label>':'<label>Your name<input id="nm" placeholder="Name" maxlength="30"></label>'}
+<label>Topics<select id="un"><option value="9">All topics<option value="1">Cells and frequency reuse<option value="2">Connecting, handover and roaming<option value="3">Coverage and capacity<option value="4">Network components and cell sizes</select></label>
+<label>Questions<select id="nq"><option>10<option selected>15<option>20<option value="99">All</select></label>
+</div>
+${t?'':'<label>Mode<select id="rv"><option value="1">Review: explanation after every answer<option value="0">Quiz: explanations at the end</select></label>'}
+<button onclick="start('${m}')">Start</button> <button class="alt" onclick="home()">Back</button></div>`}
+function start(m){const u=+$('#un').value,pool=Q.filter(x=>u==9||x[0]==u),n=Math.min(+$('#nq').value,pool.length);
+const qs=shuf(pool).slice(0,n).map(([w,q,o,a,e])=>{if(o.length<4)return{q,o,a,e};const ix=shuf([0,1,2,3]);return{q,o:ix.map(i=>o[i]),a:ix.indexOf(a),e}});
+S={m,qs,i:0,log:[],score:0,streak:0,best:0};
+if(m=='team'){const nt=+$('#nt').value;S.teams=Array.from({length:nt},(_,k)=>({n:'Team '+(k+1),s:0}))}
+else{S.name=$('#nm').value.trim()||'Player';S.rv=$('#rv').value=='1'}
+play()}
+function play(){const q=S.qs[S.i];S.locked=false;
+if(S.m=='team'){S.turn=S.i%S.teams.length;S.first=S.turn;S.steal=false}
+app.innerHTML=`<div class="mut">Question ${S.i+1} of ${S.qs.length}</div>
+${S.m=='team'?`<div class="teams" id="tm"></div><p id="who"></p>`:`<div class="mut">Score <b>${S.score}</b> · Streak ${S.streak}</div>`}
+<div class="q">${esc(q.q)}</div><div class="opts">${q.o.map((o,i)=>`<button class="opt c${q.o.length==2?i+(i?0:0):i}" onclick="pick(${i})"><b>${SH[i]}</b> ${esc(o)}</button>`).join('')}</div><div id="fb"></div>`;
+teams()}
+function teams(){if(S.m!='team')return;$('#tm').innerHTML=S.teams.map((t,k)=>`<div class="team ${k==S.turn?'on':''}">${esc(t.n)}<b>${t.s}</b></div>`).join('');
+$('#who').innerHTML=S.steal?`🔁 Steal chance for <b>${esc(S.teams[S.turn].n)}</b> (50 points)`:`🎯 <b>${esc(S.teams[S.turn].n)}</b> to answer (100 points)`}
+function pick(i){if(S.locked)return;const q=S.qs[S.i],ok=i==q.a;
+if(S.m=='team'){const t=S.teams[S.turn];if(ok){t.s+=S.steal?50:100;return reveal(i,`✅ ${esc(t.n)} scores ${S.steal?50:100}!`)}
+if(!S.steal&&S.teams.length>1){S.steal=true;S.turn=(S.turn+1)%S.teams.length;teams();document.querySelectorAll('.opt')[i]?.classList.add('dim');document.querySelectorAll('.opt')[i]?.setAttribute('disabled','');return}
+return reveal(i,'❌ Nobody got it.')}
+let pts=0;if(ok){S.streak++;S.best=Math.max(S.best,S.streak);pts=1000+Math.min(250,50*(S.streak-1));S.score+=pts}else S.streak=0;
+S.log.push({q,i,ok});if(S.rv)return reveal(i,ok?`✅ +${pts} points`:'❌ Not quite');
+S.locked=true;clearInterval(timer);next()}
+function reveal(i,msg){S.locked=true;clearInterval(timer);const q=S.qs[S.i];
+document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k==q.a)b.classList.add('right');else if(k==i)b.classList.add('wrong');else b.classList.add('dim')});
+$('#fb').innerHTML=`<div class="card"><h2>${msg}</h2><p>${esc(q.e)}</p><button onclick="next()">${S.i+1<S.qs.length?'Next question':'See results'}</button></div>`;
+if(S.m=='team')teams()}
+function next(){S.i++;S.i<S.qs.length?play():end()}
+function end(){clearInterval(timer);if(S.m=='team'){const r=[...S.teams].sort((a,b)=>b.s-a.s);
+app.innerHTML=`<h1>🏆 Final scores</h1>${r.map((t,k)=>`<div class="card"><h2>${['🥇','🥈','🥉'][k]||'🎖️'} ${esc(t.n)}: ${t.s} points</h2></div>`).join('')}<button onclick="home()">Play again</button>`;return}
+const c=S.log.filter(x=>x.ok).length,n=S.qs.length,p=c/n*100,rank=p>=90?'Network Architect':p>=70?'Cell Tower Pro':p>=50?'Connected':'Warming up',miss=S.log.filter(x=>!x.ok);
+const code=`Mobile Technology Unit 4 review | ${S.name} | ${S.score} pts | ${c}/${n} correct | ${new Date().toLocaleDateString()}`;
+app.innerHTML=`<h1>🏁 ${esc(S.name)}, you are a ${rank}!</h1><div class="card"><h2>${S.score} points</h2><p>${c} of ${n} correct · best streak ${S.best}</p>
+<p class="mut">Result code (show your teacher):</p><input readonly style="width:100%" value="${esc(code)}" onclick="this.select()"></div>
+<h2>${miss.length?'Review these':'Perfect round! 🎉'}</h2>${miss.map(x=>`<div class="card"><b>${esc(x.q.q)}</b><p class="good">✔ ${esc(x.q.o[x.q.a])}</p><p class="mut">${esc(x.q.e)}</p></div>`).join('')}<button onclick="home()">Play again</button>`}
+home();
+</script></body></html>

@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro';
+import { allQuizzes } from '../lib/quizzes';
+
+const quizzes = await allQuizzes();
+const courses = [...new Set(quizzes.map((q) => q.data.course))];
+---
+<Base title="Review games">
+  <h1>Review games</h1>
+  <p class="mut">Choose a review to play as a team game, start a class quiz, or share for practice at home.</p>
+  {courses.map((course) => (
+    <section>
+      <h2>{course}</h2>
+      <div class="quizzes">
+        {quizzes.filter((q) => q.data.course === course).map((q) => (
+          <a href={`/${q.id}/`}>
+            <div class="card">
+              {q.data.week ? <span class="tag">Week {q.data.week}</span> : <span class="tag">Review</span>}
+              <span class="tag">{q.data.questions.length} questions</span>
+              <h3>{q.data.title}</h3>
+              {q.data.subtitle && <p class="mut">{q.data.subtitle}</p>}
+            </div>
+          </a>
+        ))}
+      </div>
+    </section>
+  ))}
+</Base>

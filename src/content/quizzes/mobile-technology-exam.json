@@ -1,0 +1,238 @@
+{
+  "title": "Mobile Technology Exam Review",
+  "subtitle": "Units 1–4",
+  "course": "Mobile Technology",
+  "topics": {
+    "unit-1": "Unit 1: Introduction",
+    "unit-2": "Unit 2: Devices and hardware",
+    "unit-3": "Unit 3: Mobile communication",
+    "unit-4": "Unit 4: Cellular networks",
+    "across-the-units": "Across the units"
+  },
+  "questions": [
+    {
+      "topic": "unit-1",
+      "q": "A compact desktop PC sits permanently on a desk. A large tablet is carried between classrooms all day. Which statement is correct?",
+      "options": ["Only the tablet is mobile; small size alone does not make a device mobile", "Both are mobile, because any computer that can join a network is a mobile device", "Only the PC is mobile, because mobility depends on having the stronger processor", "Neither is mobile, because a mobile device has to be small enough for a pocket"],
+      "answer": 0,
+      "explain": "Mobile means operating while the user moves between locations. Size alone does not decide it: a small device fixed to a desk is not mobile."
+    },
+    {
+      "topic": "unit-1",
+      "q": "A phone's screen and apps work normally, but a message will not send. Which explanation fits the layered view of mobile technology best?",
+      "options": ["A layer below the app, such as the wireless hardware or the network, is unavailable", "A layer above the app, such as the operating system, is stopping the message", "The application depends on the layers above it, and those layers are missing", "The device hardware layer depends on the application layer, and that layer has stopped working"],
+      "answer": 0,
+      "explain": "Each layer depends on the layers below it. The app can run while the wireless technology or the communication network under it is not working, so the message cannot be sent."
+    },
+    {
+      "topic": "unit-1",
+      "q": "In the layered view of mobile technology, which layer sits directly below the operating system?",
+      "options": ["Device hardware", "Wireless technologies", "Applications", "Communication networks"],
+      "answer": 0,
+      "explain": "From top to bottom: applications, operating system, device hardware, wireless technologies, communication networks."
+    },
+    {
+      "topic": "unit-1",
+      "q": "A phone loads a web page at home. Which path is it using?",
+      "options": ["Wi-Fi to a router on a local network, then on to the Internet", "Bluetooth to a router, then on to the Internet", "A cellular network through a base station, then on to the Internet", "Wi-Fi straight to a distant server with no router"],
+      "answer": 0,
+      "explain": "At home the phone reaches the Internet through Wi-Fi and a router. Bluetooth connects to a nearby device; cellular uses a base station and the cellular network."
+    },
+    {
+      "topic": "unit-1",
+      "q": "A phone with no Wi-Fi available cannot reach a distant server on the Internet.",
+      "options": ["True", "False"],
+      "answer": 1,
+      "explain": "False. A phone can also use a cellular network to reach a distant server, so having no Wi-Fi does not mean having no Internet."
+    },
+    {
+      "topic": "unit-1",
+      "q": "A shop lets staff take card payments on tablets. A lost tablet turns out to hold customer data. Which disadvantage of mobile technology does this show?",
+      "options": ["Security", "Cost", "Training", "Productivity"],
+      "answer": 0,
+      "explain": "Portable devices are exposed to security risks, especially when they hold sensitive data. Cost and training are the other two disadvantages; productivity is an advantage."
+    },
+    {
+      "topic": "unit-1",
+      "q": "A school plans to give every student a tablet. Which option correctly names one advantage and one disadvantage it should weigh?",
+      "options": ["Advantage: access to modern apps. Disadvantage: devices cost a lot to buy and upgrade", "Advantage: higher efficiency and productivity. Advantage: better networking capabilities", "Disadvantage: users need training. Disadvantage: portable devices face security risks", "Advantage: portable devices face security risks. Disadvantage: accepting wireless payments"],
+      "answer": 0,
+      "explain": "The correct option is the only one that pairs a real advantage with a real disadvantage. The others give two advantages, two disadvantages, or swap them."
+    },
+    {
+      "topic": "unit-2",
+      "q": "A phone loses power suddenly and is switched on again. What is normally true?",
+      "options": ["RAM data is lost, while photographs in storage are still there", "Photographs are lost, while the data held in RAM is still there", "Both the RAM data and the stored photographs are lost completely", "Both the RAM data and the stored photographs are kept unchanged"],
+      "answer": 0,
+      "explain": "RAM is fast, temporary working memory whose contents are normally lost without power. Storage keeps photographs, applications and the operating system for longer."
+    },
+    {
+      "topic": "unit-2",
+      "q": "A phone takes a photo. Which option gives each component the correct role?",
+      "options": ["The processor works on the image, RAM holds the data in use, storage keeps the finished photo", "RAM works on the image, the processor keeps the finished photo, storage holds the data in use", "Storage works on the image, RAM keeps the finished photo, the processor holds the data in use", "The processor keeps the finished photo, storage works on the image, RAM holds the data in use"],
+      "answer": 0,
+      "explain": "Camera, then processor (image processing), then RAM (data in use), then storage (the finished photo). The battery powers everything."
+    },
+    {
+      "topic": "unit-2",
+      "q": "A phone dims its screen in a dark room and rotates the display when turned sideways. Which pair of sensors is most directly involved?",
+      "options": ["Ambient light sensor and accelerometer", "Proximity sensor and magnetometer", "GPS receiver and ambient light sensor", "Accelerometer and proximity sensor"],
+      "answer": 0,
+      "explain": "The ambient light sensor helps adjust screen brightness and the accelerometer detects movement, such as turning the phone."
+    },
+    {
+      "topic": "unit-2",
+      "q": "Which group of components does the handbook name as able to use a lot of battery power?",
+      "options": ["Display, processor, cameras and wireless radios", "Storage, RAM, speakers and microphones", "Accelerometer, gyroscope, magnetometer and proximity sensor", "Wi-Fi, Bluetooth and NFC only"],
+      "answer": 0,
+      "explain": "The display, processor, cameras and wireless radios can all contribute significantly to battery use, which is why mobile hardware is designed for power efficiency."
+    },
+    {
+      "topic": "unit-2",
+      "q": "GPS is an example of which wireless system in a phone?",
+      "options": ["GNSS (satellite navigation)", "NFC (near-field communication)", "Bluetooth (nearby devices)", "Wi-Fi (local networks)"],
+      "answer": 0,
+      "explain": "GNSS means satellite navigation, and GPS is one example. A phone has several separate radio systems, each for a different purpose."
+    },
+    {
+      "topic": "unit-2",
+      "q": "RAM is the component that keeps the operating system when the phone is switched off.",
+      "options": ["True", "False"],
+      "answer": 1,
+      "explain": "False. The operating system is kept in storage. RAM is temporary working memory, normally lost when power is removed."
+    },
+    {
+      "topic": "unit-2",
+      "q": "Which statement about processors in a phone is correct?",
+      "options": ["A phone may also have specialized processors, such as for graphics or AI", "The CPU is the only processor a phone can contain, so graphics and AI use RAM", "Specialized processors replace storage by keeping photographs for the long term", "The CPU detects movement and reports it to the accelerometer"],
+      "answer": 0,
+      "explain": "The CPU executes instructions, and phones may also contain specialized processors for tasks such as graphics, artificial intelligence, image processing and communication."
+    },
+    {
+      "topic": "unit-3",
+      "q": "Why does a phone not send the letters of “Hello!” directly through the air?",
+      "options": ["It is turned into digital data, then encoded as a signal for transmission", "Letters can only travel through the air when they are printed on a surface", "Radio waves cannot carry digital information of any kind, only analogue sound", "The receiving phone must first confirm the letters with the cellular network"],
+      "answer": 0,
+      "explain": "The message becomes digital data, which is then encoded into a signal for transmission. The receiver reverses the process."
+    },
+    {
+      "topic": "unit-3",
+      "q": "Which is the correct order for sending a message wirelessly?",
+      "options": ["Typed message, digital data, encoded signal, radio transmission", "Typed message, encoded signal, digital data, radio transmission", "Digital data, typed message, radio transmission, encoded signal", "Typed message, radio transmission, digital data, encoded signal"],
+      "answer": 0,
+      "explain": "The message is typed, represented as digital data, encoded into a signal, and then sent by radio transmission."
+    },
+    {
+      "topic": "unit-3",
+      "q": "Which statement separates the transmitter from the receiver correctly?",
+      "options": ["A transmitter prepares a signal and sends it through an antenna; a receiver detects an incoming signal", "A transmitter detects an incoming signal; a receiver prepares a signal and sends it through an antenna", "A transmitter stores signals until the antenna is free; a receiver decodes only voice calls", "A transmitter and a receiver both send signals; neither one detects an incoming signal"],
+      "answer": 0,
+      "explain": "Transmitter: information to signal to antenna. Receiver: signal detected, converted back into usable information."
+    },
+    {
+      "topic": "unit-3",
+      "q": "Which statement about frequency is correct?",
+      "options": ["It counts wave cycles per second and is measured in hertz", "It counts the antennas in a phone and is measured in watts", "It measures how far a signal travels and is measured in kilometres", "It counts the data a phone stores and is measured in bytes"],
+      "answer": 0,
+      "explain": "Frequency is the number of wave cycles per second, measured in hertz. Cellular, Wi-Fi and Bluetooth use different frequency ranges."
+    },
+    {
+      "topic": "unit-3",
+      "q": "A phone's transmitter and receiver are part of its radio circuitry, which works together with the antenna.",
+      "options": ["True", "False"],
+      "answer": 0,
+      "explain": "True. Processing hardware feeds the radio circuitry, which works with the antenna to transmit and receive signals."
+    },
+    {
+      "topic": "unit-3",
+      "q": "Two phones far apart exchange messages. Which statement is correct?",
+      "options": ["Information travels both ways through a communication network, not by a direct phone-to-phone link", "The phones normally link directly by radio, and the network only helps by keeping their batteries charged", "Only the sending phone uses the network, and the reply travels back by direct radio", "The network is used only for voice calls, while text messages go phone to phone"],
+      "answer": 0,
+      "explain": "Two distant phones normally exchange information through a communication network, and the information can travel in both directions."
+    },
+    {
+      "topic": "unit-3",
+      "q": "Radio solves only part of the problem of calling across the country. Which need is carried out inside the network, not between a phone and the network?",
+      "options": ["Finding the destination", "Connecting to a nearby network", "Identifying itself", "Sending information to the network"],
+      "answer": 0,
+      "explain": "Connecting, identifying and sending happen between the phone and the network. Finding the destination happens inside the network."
+    },
+    {
+      "topic": "unit-3",
+      "q": "Which sentence best states the key idea of Unit 3?",
+      "options": ["Radio links the device to the network, and the network provides the larger communication system", "Wireless communication is powerful enough to replace the network between two distant phones", "A network is needed only when a phone has no antenna or has lost its radio signal", "An antenna connects a phone directly to the destination phone, wherever it is located"],
+      "answer": 0,
+      "explain": "Radio carries the signal from your phone, but the network gets the information to its destination."
+    },
+    {
+      "topic": "unit-4",
+      "q": "Which arrangement matches frequency reuse?",
+      "options": ["Neighbours use different frequencies; the same ones are reused in distant cells", "Every cell uses the same frequencies, so a phone never needs to change", "Each cell has its own frequency that is never used again anywhere else", "Neighbouring cells share the same frequencies, while distant cells must each use different ones"],
+      "answer": 0,
+      "explain": "Radio spectrum is limited. Different frequencies in neighbouring cells avoid interference, and distant cells can reuse the same ones."
+    },
+    {
+      "topic": "unit-4",
+      "q": "Cells are drawn as perfect hexagons in diagrams. What should you remember about real cells?",
+      "options": ["The hexagon is only a teaching model; real cells overlap and are irregular", "Real cells are true hexagons, because radio waves spread out evenly in six directions", "Real cells never overlap, so a phone can only ever see one base station", "Hexagons are used because a cellular network has only six frequencies"],
+      "answer": 0,
+      "explain": "The hexagon is a teaching model. Real coverage is irregular and real cells overlap."
+    },
+    {
+      "topic": "unit-4",
+      "q": "During a call, a train passes from one cell to the next on the same provider's network. Later the passenger is abroad and a different provider's network carries calls. Which terms describe these, in order?",
+      "options": ["Handover, then roaming", "Roaming, then handover", "Handover both times", "Roaming both times"],
+      "answer": 0,
+      "explain": "Handover transfers an active connection between cells. Roaming uses another provider's cells outside your home coverage."
+    },
+    {
+      "topic": "unit-4",
+      "q": "A remote valley has no usable signal, while a festival field has full signal bars but videos keep stalling. Which diagnosis fits?",
+      "options": ["The valley has a coverage problem; the festival has a capacity problem", "The valley has a capacity problem; the festival has a coverage problem", "Both places have a coverage problem, because neither can use the network", "Both places have a capacity problem, because both networks are overloaded"],
+      "answer": 0,
+      "explain": "Coverage is whether the network can reach the device. Capacity is whether it can serve all the devices using it. A crowd can cause congestion even with good coverage."
+    },
+    {
+      "topic": "unit-4",
+      "q": "Which function belongs to the core network rather than to the Radio Access Network?",
+      "options": ["Authentication, mobility and routing to other networks", "Providing the radio link between phones and the base station", "Housing the base stations that serve each cell", "Managing the wireless connection to each phone in the cell"],
+      "answer": 0,
+      "explain": "The RAN holds the base stations and handles the wireless connection. The core network handles authentication, mobility, routing and connections to other networks."
+    },
+    {
+      "topic": "unit-4",
+      "q": "A company wants cellular coverage across its whole office building. Which cell type fits best?",
+      "options": ["Picocell", "Femtocell", "Microcell", "Macrocell"],
+      "answer": 0,
+      "explain": "A picocell usually covers a building, office or small public area. A femtocell covers a home or very small indoor area, a microcell a busy street, and a macrocell many kilometres."
+    },
+    {
+      "topic": "unit-4",
+      "q": "A phone showing full signal bars proves the network has enough capacity for everyone nearby.",
+      "options": ["True", "False"],
+      "answer": 1,
+      "explain": "False. Strong signal suggests good coverage. Capacity is about serving all the devices at once, and a crowded cell can still be congested."
+    },
+    {
+      "topic": "unit-4",
+      "q": "Which order lists the cell types from smallest coverage to largest?",
+      "options": ["Femtocell, picocell, microcell, macrocell", "Picocell, femtocell, microcell, macrocell", "Femtocell, microcell, picocell, macrocell", "Microcell, femtocell, picocell, macrocell"],
+      "answer": 0,
+      "explain": "Smallest to largest: femtocell, picocell, microcell, macrocell. The ranges are only approximate."
+    },
+    {
+      "topic": "across-the-units",
+      "q": "Which statement correctly links Unit 2 and Unit 3?",
+      "options": ["A phone has several separate radio systems, and wireless systems use different frequency ranges", "A phone has one universal radio, so cellular, Wi-Fi and Bluetooth share one frequency range", "RAM interacts with the radio waves, while storage is the part that transmits the signal", "The battery converts digital data into a signal, and the CPU supplies the electrical power to the antenna itself"],
+      "answer": 0,
+      "explain": "Unit 2: a phone has several separate radio systems. Unit 3: different wireless systems use different frequency ranges."
+    },
+    {
+      "topic": "across-the-units",
+      "q": "A message travels from your phone to a friend in another city. Which sequence is correct?",
+      "options": ["Application, encoded signal, antenna, base station, core network, destination", "Application, antenna, encoded signal, core network, base station, destination", "Antenna, application, base station, encoded signal, core network, destination", "Application, encoded signal, core network, base station, antenna, destination"],
+      "answer": 0,
+      "explain": "The app produces the message, the phone encodes it into a signal and sends it through its antenna, a base station in the RAN receives it, and the core network routes it onward."
+    }
+  ]
+}
