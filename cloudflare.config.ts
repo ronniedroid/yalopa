@@ -17,6 +17,9 @@ export default defineConfig((ctx) => ({
     entrypoint: './src/worker.ts',
     assets: {
       notFoundHandling: '404-page',
+      // Without this, a link to the API (the CSV download) is a page visit that matches no file,
+      // so the assets layer answers with the 404 page and the Worker never sees it.
+      runWorkerFirst: ['/api/*'],
     },
     triggers: [
       // Every day at 03:00 UTC: delete class quiz sessions older than 30 days.

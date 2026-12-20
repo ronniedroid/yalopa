@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 import {
   BASE, PASSWORD, answer, answerOnPage, correctIndex, createSession, dashboard, join, joinToken, login, state, teacherDelete, teacherPost,
@@ -207,7 +208,11 @@ test('class quiz from start to finish', async ({ page, browser }) => {
   await expect(page.locator('.stats')).toContainText('2joined');
   await expect(rows.first()).toBeVisible();
 
-  const csv = await (await page.request.get(`/api/teacher/sessions/${code}/results.csv`)).text();
+  // The teacher clicks the download button. A real click matters: it is a page visit, which the
+  // assets layer used to answer with the 404 page before the Worker saw it.
+  const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('link', { name: 'Download results (CSV)' }).click()]);
+  expect(download.suggestedFilename()).toMatch(new RegExp(`^week-08-cpp-\\d{4}-\\d{2}-\\d{2}-${code}\\.csv$`));
+  const csv = readFileSync((await download.path())!, 'utf8');
   expect(csv).toContain('Sara,10,10,10,1000,100,0,yes');
   expect(csv).toContain('Omar,2,3,10,200,20,0,no');
 
