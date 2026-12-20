@@ -3,7 +3,7 @@ import { answerCorrectly, answerWrongly } from './helpers';
 
 test('home page lists every review, grouped by course', async ({ page }) => {
   await page.goto('/');
-  await expect(page.getByRole('heading', { name: 'Review games' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Yalopa', level: 1 })).toBeVisible();
   for (const course of ['C++', 'Linux (LPI)', 'Mobile Technology']) {
     await expect(page.getByRole('heading', { name: course, level: 2 })).toBeVisible();
   }

@@ -1,12 +1,19 @@
 ---
 import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
 import { allQuizzes } from '../lib/quizzes';
 
 const quizzes = await allQuizzes();
 const courses = [...new Set(quizzes.map((q) => q.data.course))];
 ---
-<Base title="Review games">
-  <h1>Review games</h1>
+<Base>
+  <div class="hero">
+    <Logo size={96} />
+    <div>
+      <h1>Yalopa</h1>
+      <p class="mut">Review games for class and home.</p>
+    </div>
+  </div>
   <p class="mut">Choose a review to play as a team game, start a class quiz, or share for practice at home.</p>
   <p class="row actions"><a class="button" href="/join/">Join a class quiz</a><a class="button alt" href="/teacher/">Teacher</a></p>
   {courses.map((course) => (

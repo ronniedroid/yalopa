@@ -1,0 +1,28 @@
+---
+/** The Yalopa mark: an open book (orange and sky-blue pages) under a star. Decorative; the name is always next to it in text. */
+interface Props { size?: number | string; class?: string }
+const { size = 40, class: cls } = Astro.props;
+// Each copy on a page needs its own ids for the mask and shared shapes.
+const id = Math.random().toString(36).slice(2, 8);
+---
+<svg class={cls} width={size} height={size} viewBox="262 236 500 410" aria-hidden="true" focusable="false">
+  <defs>
+    <mask id={`cut-${id}`} maskUnits="userSpaceOnUse" x="262" y="236" width="500" height="410">
+      <rect x="262" y="236" width="500" height="410" fill="#fff"/>
+      <g id={`cuts-${id}`} fill="#000">
+        <path d="M398 383C466 388 508 432 518 490L506 494C493 446 456 404 398 383Z"/>
+      </g>
+      <use href={`#cuts-${id}`} transform="translate(1024 0) scale(-1 1)"/>
+      <path d="M512 484V640" stroke="#000" stroke-width="14"/>
+    </mask>
+    <g id={`half-${id}`}>
+      <path d="M282 357H305V550C392 553 455 584 494 636C440 602 372 584 282 582Z"/>
+      <path d="M330 320C424 320 492 378 512 456V640C478 584 410 542 330 534Z"/>
+    </g>
+  </defs>
+  <path fill="#fabd24" d="M512 246Q520 290 564 298Q520 306 512 352Q504 306 460 298Q504 290 512 246Z"/>
+  <g mask={`url(#cut-${id})`}>
+    <use href={`#half-${id}`} fill="#f39e0d"/>
+    <use href={`#half-${id}`} fill="#39baf3" transform="translate(1024 0) scale(-1 1)"/>
+  </g>
+</svg>

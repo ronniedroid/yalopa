@@ -1,4 +1,8 @@
-# Review games
+# Yalopa
+
+<img src="brand/yalopa-mark.svg" alt="" width="96">
+
+Review games for class and home.
 
 One JSON file per review → one page with a **team game** for the classroom screen, a **class quiz** that students join on their phones, and a **practice** link for home.
 
@@ -136,6 +140,13 @@ Setting it up from scratch (e.g. on another account):
 5. `npx cf d1 migrations apply <that ID>` creates the tables. Then delete the secrets file.
 
 Free plan: static pages don't count towards the Workers limits. A class quiz is a few hundred small requests and database writes, far below the daily free allowance.
+
+## Brand
+
+- `brand/yalopa-mark.svg`: the mark (book and star) as a vector. `src/components/Logo.astro` is the same drawing for pages.
+- `brand/yalopa-logo-wip.jpeg`: the original work-in-progress logo.
+- `public/favicon.svg`, `public/*.png`, `public/site.webmanifest`: tab and home-screen icons.
+- Colours, from the logo: navy `#131a2c` / `#243348`, orange `#f39e0d`, sky blue `#39baf3`, star yellow `#fabd24`. They're at the top of `src/styles/global.css`.
 
 ## Files
 

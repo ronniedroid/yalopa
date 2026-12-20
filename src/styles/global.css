@@ -1,16 +1,28 @@
-:root{--bg:#f4f7fb;--fg:#14213d;--card:#fff;--mut:#5b6b85;--line:#d5deea;--acc:#1368ce;--ok:#26890c;--bad:#c62828;--warn:#b07800}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1728;--fg:#eaf0fa;--card:#1a2540;--mut:#9fb0cc;--line:#2d3b5c;--acc:#5aa2ff;--ok:#5fcf3f;--bad:#ff6b6b;--warn:#f0b429}}
-:root[data-theme="dark"]{--bg:#0f1728;--fg:#eaf0fa;--card:#1a2540;--mut:#9fb0cc;--line:#2d3b5c;--acc:#5aa2ff;--ok:#5fcf3f;--bad:#ff6b6b;--warn:#f0b429}
+/* Yalopa brand colours, taken from the logo */
+:root{--navy:#131a2c;--navy-2:#243348;--orange:#f39e0d;--sky:#39baf3;--star:#fabd24}
+:root{--bg:#f4f6fa;--fg:#131a2c;--card:#fff;--mut:#55617a;--line:#d6dde9;--acc:#0b6fa4;--on-acc:#fff;--hi:#c26f00;--ok:#26890c;--bad:#c62828;--warn:#b07800}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131a2c;--fg:#eef2f8;--card:#1d2840;--mut:#a0afc8;--line:#2f3d5a;--acc:#39baf3;--on-acc:#131a2c;--hi:#f39e0d;--ok:#5fcf3f;--bad:#ff6b6b;--warn:#fabd24}}
+:root[data-theme="dark"]{--bg:#131a2c;--fg:#eef2f8;--card:#1d2840;--mut:#a0afc8;--line:#2f3d5a;--acc:#39baf3;--on-acc:#131a2c;--hi:#f39e0d;--ok:#5fcf3f;--bad:#ff6b6b;--warn:#fabd24}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:18px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 main{max-width:1000px;margin:0 auto;padding:16px}
+
+/* Brand bar */
+header.site{background:linear-gradient(135deg,var(--navy-2),var(--navy));border-bottom:3px solid;border-image:linear-gradient(90deg,var(--orange) 50%,var(--sky) 50%) 1}
+header.site{padding:8px max(16px,calc(50% - 484px))}
+header.site .brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none}
+.wordmark{font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:1.25rem}
+.hero{display:flex;align-items:center;gap:20px;margin:8px 0 4px}
+.hero svg{flex:none}
+.hero h1{margin:0;font-size:clamp(2.2rem,7vw,3.2rem);font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.hero p{margin:.3em 0 0;font-size:1.15rem}
 a{color:var(--acc)}
 h1{font-size:2rem;margin:.2em 0}h2{margin:.2em 0}.mut{color:var(--mut)}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0}
 .row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1 1 220px}
 button,select,input{font:inherit;border-radius:10px;border:1px solid var(--line);padding:10px 14px;background:var(--card);color:var(--fg);max-width:100%}
-button{cursor:pointer;background:var(--acc);color:#fff;border:0;font-weight:700;min-height:44px}
+button{cursor:pointer;background:var(--acc);color:var(--on-acc);border:0;font-weight:700;min-height:44px}
 button.alt{background:var(--card);color:var(--fg);border:1px solid var(--line)}
 button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
 label{display:block;margin:8px 0;font-size:.9rem;color:var(--mut)}
@@ -36,7 +48,7 @@ label select,label input{display:block;width:100%;margin-top:4px;color:var(--fg)
 /* Teams */
 .teams{display:flex;gap:8px;flex-wrap:wrap}
 .team{flex:1 1 120px;padding:8px 12px;border-radius:10px;background:var(--card);border:2px solid var(--line)}
-.team.on{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 15%,var(--card))}
+.team.on{border-color:var(--hi);background:color-mix(in srgb,var(--hi) 15%,var(--card))}
 .team b{font-size:1.4rem;display:block}
 .good{color:var(--ok)}.badc{color:var(--bad)}
 
@@ -73,7 +85,7 @@ label select,label input{display:block;width:100%;margin-top:4px;color:var(--fg)
 .join-code-inline{font-family:ui-monospace,Consolas,monospace;letter-spacing:.08em;font-size:1.3em}
 .actions{flex:0 0 auto;align-items:center}
 .actions>*{flex:0 0 auto}
-a.button{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none}
+a.button{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;font-weight:700;text-decoration:none;background:var(--acc);color:var(--on-acc)}
 a.button.alt{background:var(--card);color:var(--fg);border:1px solid var(--line)}
 button.small{min-height:36px;padding:6px 10px;font-size:.9rem}
 button.danger{color:var(--bad)}

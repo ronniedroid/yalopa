@@ -1,13 +1,15 @@
 ---
 import '../styles/global.css';
+import Logo from '../components/Logo.astro';
 
 interface Props {
-  title: string;
+  /** Page title; " · Yalopa" is added. Leave it out on the home page. */
+  title?: string;
   description?: string;
   /** Keep the page out of search engines (teacher and join pages). */
   noindex?: boolean;
 }
-const { title, description = 'Review games and quizzes', noindex = false } = Astro.props;
+const { title, description = 'Yalopa: review games for class and home', noindex = false } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -16,9 +18,16 @@ const { title, description = 'Review games and quizzes', noindex = false } = Ast
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
-    <title>{title}</title>
+    <meta name="theme-color" content="#131a2c" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <title>{title ? `${title} · Yalopa` : 'Yalopa'}</title>
   </head>
   <body>
+    <header class="site">
+      <a class="brand" href="/"><Logo size={34} /><span class="wordmark">Yalopa</span></a>
+    </header>
     <main>
       <slot />
     </main>
