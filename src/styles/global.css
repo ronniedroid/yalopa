@@ -41,7 +41,9 @@ label select,label input{display:block;width:100%;margin-top:4px;color:var(--fg)
 .opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media(max-width:700px){.opts{grid-template-columns:1fr}}
 .opt{display:flex;gap:10px;align-items:center;text-align:left;min-height:72px;font-size:1.1rem;color:#fff}
-.c0{background:#e21b3c}.c1{background:#1368ce}.c2{background:#b07800}.c3{background:#26890c}.c4{background:#7b3fb8}.c5{background:#0e7c86}
+/* Answer colours: 1 and 2 are the logo's orange and blue (darkened so white text stays readable) */
+.c0{background:#b8500b}.c1{background:#0b6fa4}.c2{background:#7e3fbf}.c3{background:#2f7d32}.c4{background:#b8285c}.c5{background:#0f766e}
+.dots{flex:none;width:36px;height:36px;padding:4px;border-radius:8px;background:rgb(255 255 255 / .2);fill:#fff}
 .opt.dim{opacity:.35}.opt.right{outline:5px solid var(--ok)}.opt.wrong{outline:5px solid var(--bad)}.opt.picked{outline:5px solid var(--fg)}
 .opt:disabled{cursor:default}
 

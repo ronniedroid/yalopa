@@ -11,7 +11,7 @@ export const LOCAL_DB_ID = '00000000-0000-4000-8000-000000000000';
 
 export default defineConfig((ctx) => ({
   worker: {
-    name: 'review-games',
+    name: 'yalopa',
     compatibilityDate: '2026-12-01',
     // Astro's request handler plus a daily clean-up of old class quiz results.
     entrypoint: './src/worker.ts',
@@ -26,7 +26,7 @@ export default defineConfig((ctx) => ({
       // Class quiz sessions, players and answers. Created on first deploy.
       DB: bindings.d1({ name: 'review-games', id: ctx.mode === 'production' ? PRODUCTION_DB_ID : LOCAL_DB_ID }),
       // Password for the teacher pages. Set it with:
-      //   npx cf workers secrets update TEACHER_PASSWORD --worker review-games
+      //   npx cf workers secrets update TEACHER_PASSWORD --worker yalopa
       // For local development, put TEACHER_PASSWORD=... in .dev.vars
       TEACHER_PASSWORD: bindings.secret(),
       // At most 10 teacher login attempts per minute from one address

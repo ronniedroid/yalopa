@@ -14,9 +14,7 @@ export async function correctOption(page: Page): Promise<string> {
 
 /** Button for an option with exactly this text. */
 export function option(page: Page, text: string) {
-  return page.locator('.opt').filter({ has: page.locator(':scope', { hasText: text }) }).filter({
-    hasText: new RegExp(`^\\S\\s${text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`),
-  });
+  return page.locator('.opt').filter({ has: page.locator('span', { hasText: new RegExp(`^${text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}$`) }) });
 }
 
 /** The game ignores taps in the first 300 ms after a question appears (double-tap guard), so wait like a person would. */
@@ -31,7 +29,7 @@ export async function answerCorrectly(page: Page) {
 export async function answerWrongly(page: Page) {
   await settle(page);
   const right = await correctOption(page);
-  const all = await page.locator('.opt:not([disabled])').allTextContents();
-  const wrong = all.map((t) => t.slice(2)).find((t) => t !== right)!;
+  const all = await page.locator('.opt:not([disabled]) span').allTextContents();
+  const wrong = all.find((t) => t !== right)!;
   await option(page, wrong).click();
 }

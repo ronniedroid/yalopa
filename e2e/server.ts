@@ -74,7 +74,7 @@ export async function answerOnPage(page: Page, quizId: string, right: boolean) {
   const q = (await page.locator('.q').textContent())!;
   const code = await page.locator('.code').count() ? await page.locator('.code').textContent() : null;
   const correct = correctText(quizId, q, code);
-  const texts = (await page.locator('.opt').allTextContents()).map((t) => t.slice(2));
+  const texts = await page.locator('.opt span').allTextContents();
   const k = right ? texts.indexOf(correct) : texts.findIndex((t) => t !== correct);
   await page.locator('.opt').nth(k).click();
 }

@@ -118,7 +118,7 @@ Database changes live in `migrations/`. `npm run dev` applies them to the local 
 
 ## Deploying
 
-The site is live at <https://review-games.ronnie-nissan.workers.dev>, and its database ID is already in `cloudflare.config.ts`.
+The site is live at <https://yalopa.ronnie-nissan.workers.dev>, and its database ID is already in `cloudflare.config.ts`.
 
 To deploy a change: `npx cf auth login` if your login has expired (it lasts an hour), then `npm run deploy`.
 
@@ -128,14 +128,14 @@ If you add a file to `migrations/`, apply it **before** deploying the code that 
 npx cf d1 migrations apply d3c86ed2-118a-4df2-a5e1-23bc5f9b641b
 ```
 
-To change the teacher password: `npx cf workers secrets update TEACHER_PASSWORD --worker review-games` (12+ characters). This logs everyone out.
+To change the teacher password: `npx cf workers secrets update TEACHER_PASSWORD --worker yalopa` (12+ characters). This logs everyone out.
 
 Setting it up from scratch (e.g. on another account):
 
 1. `npx cf auth login`. Leave the two API-token scopes unticked; they aren't needed.
 2. Put the password in a file outside the project, so it isn't typed on the command line:
-   `read -rsp 'Password: ' p && printf 'TEACHER_PASSWORD=%s\n' "$p" > ~/.config/review-games.secrets; unset p`
-3. `npm run deploy -- --provision --secrets-file ~/.config/review-games.secrets`. A new Worker can't be created without the secret. This creates the Worker and the D1 database.
+   `read -rsp 'Password: ' p && printf 'TEACHER_PASSWORD=%s\n' "$p" > ~/.config/yalopa.secrets; unset p`
+3. `npm run deploy -- --provision --secrets-file ~/.config/yalopa.secrets`. A new Worker can't be created without the secret. This creates the Worker and the D1 database.
 4. `npx cf d1 list`. Copy the ID of `review-games` into `PRODUCTION_DB_ID` in `cloudflare.config.ts`.
 5. `npx cf d1 migrations apply <that ID>` creates the tables. Then delete the secrets file.
 

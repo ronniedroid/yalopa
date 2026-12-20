@@ -1,7 +1,20 @@
 /** Browser helpers shared by the game, join and teacher pages. */
 import { renderSVG } from 'uqr';
 
-export const SHAPES = ['▲', '◆', '●', '■', '★', '⬟'];
+/** Dot patterns that mark options 1–6 (one dot, a colon, a triangle, a square, then dice five and six), so they don't rely on colour alone. */
+const DOTS: [number, number][][] = [
+  [[12, 12]],
+  [[12, 6], [12, 18]],
+  [[12, 5], [5, 18], [19, 18]],
+  [[6, 6], [18, 6], [6, 18], [18, 18]],
+  [[6, 6], [18, 6], [12, 12], [6, 18], [18, 18]],
+  [[6, 5], [18, 5], [6, 12], [18, 12], [6, 19], [18, 19]],
+];
+
+export function dotsSVG(k: number): string {
+  const dots = DOTS[k] ?? [];
+  return `<svg class="dots" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${dots.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.2"/>`).join('')}</svg>`;
+}
 /** Clicks this soon after a question appears are ignored (stops a double tap answering the next question). */
 export const READY_DELAY_MS = 300;
 
@@ -38,7 +51,7 @@ export function optionsHTML(options: string[], cls: (k: number) => string = () =
   return options
     .map((o, k) => {
       const c = cls(k);
-      return `<button class="opt c${k}${c}" data-act="pick" data-k="${k}"${disabled(k) ? ' disabled' : ''}><b>${SHAPES[k]}</b> ${esc(o)}</button>`;
+      return `<button class="opt c${k}${c}" data-act="pick" data-k="${k}"${disabled(k) ? ' disabled' : ''}>${dotsSVG(k)}<span>${esc(o)}</span></button>`;
     })
     .join('');
 }
