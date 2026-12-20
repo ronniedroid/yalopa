@@ -4,7 +4,7 @@ import { bindings, defineConfig, triggers } from 'cf/config';
  * The production D1 database ID. The first `npm run deploy` creates the database;
  * then run `npx cf d1 list`, paste its ID here, and apply the migrations (see README).
  */
-export const PRODUCTION_DB_ID: string | undefined = undefined;
+export const PRODUCTION_DB_ID: string | undefined = 'd3c86ed2-118a-4df2-a5e1-23bc5f9b641b';
 
 /** Local development and tests use a fixed local database ID so `npm run db:local` can apply migrations to it. */
 export const LOCAL_DB_ID = '00000000-0000-4000-8000-000000000000';
