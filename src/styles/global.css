@@ -91,3 +91,24 @@ a.button{display:inline-flex;align-items:center;min-height:44px;padding:10px 14p
 a.button.alt{background:var(--card);color:var(--fg);border:1px solid var(--line)}
 button.small{min-height:36px;padding:6px 10px;font-size:.9rem}
 button.danger{color:var(--bad)}
+
+/* Qree flash cards: the front has the logo's orange edge, the back its sky blue */
+.qree-head{display:flex;align-items:center;gap:14px;margin:4px 0 8px}
+.qree-head h1{margin:0;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.qree-head p{margin:0}
+.qree-icon{flex:none}
+.flash{perspective:1400px;cursor:pointer;margin:14px 0}
+.flash-inner{display:grid;transition:transform .45s ease;transform-style:preserve-3d}
+.flash.flipped .flash-inner{transform:rotateY(180deg)}
+.flash.flipped{cursor:default}
+.face{grid-area:1/1;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 24px 24px;min-height:min(46vh,320px);display:flex;flex-direction:column;justify-content:center;gap:10px;box-shadow:inset 0 7px 0 var(--orange),0 6px 24px rgb(0 0 0 / .08)}
+.face.back{transform:rotateY(180deg);box-shadow:inset 0 7px 0 var(--sky),0 6px 24px rgb(0 0 0 / .08)}
+.face .asked{font-size:.95rem}
+.face .lbl{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--mut);display:flex;gap:8px;align-items:center}
+.face .lbl .tag{text-transform:none;letter-spacing:0}
+.face .big{font-size:clamp(1.3rem,4vw,1.8rem);font-weight:700;overflow-wrap:anywhere}
+.face p{margin:0}
+.qree-actions>*{flex:1 1 160px;min-height:56px;font-size:1.1rem}
+.keys{font-size:.85rem}
+@media (hover:none){.keys{display:none}}
+@media (prefers-reduced-motion:reduce){.flash-inner{transition:none}}

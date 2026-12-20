@@ -132,7 +132,7 @@ test('practice: explanation after every answer, play again, continue after refre
 test('practice links from the teacher page work', async ({ page }) => {
   await page.goto('/week-09-unit-3/');
   await expect(page.locator('#practice-link')).toHaveValue(/\/week-09-unit-3\/play\/$/);
-  await page.getByRole('button', { name: 'QR' }).click();
+  await page.getByRole('button', { name: 'QR code for practice' }).click();
   await expect(page.locator('#qr svg')).toBeVisible();
   await expect(page.getByText('This is a local address')).toBeVisible();
 });

@@ -4,7 +4,7 @@
 
 Review games for class and home.
 
-One JSON file per review → one page with a **team game** for the classroom screen, a **class quiz** that students join on their phones, and a **practice** link for home.
+One JSON file per review → one page with a **team game** for the classroom screen, a **class quiz** that students join on their phones, a **practice** link for home, and **Qree** flash cards for memorizing.
 
 Built with Astro and served by a Cloudflare Worker, with class quiz results in a D1 database.
 
@@ -61,8 +61,23 @@ Create `src/content/quizzes/<name>.json`. The file name becomes the URL: `week-1
 | `questions[].options` | yes | 2–6 choices. Two-choice questions (True/False) keep their order; the rest are shuffled. |
 | `questions[].answer` | yes | Index of the right option, **counting from 0**. |
 | `questions[].explain` | yes | Shown after answering. |
+| `questions[].card` | no | `false` leaves the question out of the Qree flash cards. Use it when the question only makes sense with its options, e.g. "Which of these is NOT…". |
+| `cards` | no | Extra Qree flash cards; see below. |
 
-`npm run dev` shows mistakes straight away, and the build fails on them: an `answer` with no matching option, an unknown topic, a duplicate question or option, a topic with no questions, a misspelt field name.
+### Qree flash cards
+
+Every question is already a flash card: the question on the front, the right answer and the explanation on the back. For things to memorize (terms, commands, definitions), add your own cards. They come before the questions, and students can choose to study only them:
+
+```json
+"cards": [
+  { "topic": "variables", "front": "What does a variable store?", "back": "A value that can change while the program runs" },
+  { "front": "What does this command do?", "code": "ls -l", "back": "Lists files with details" }
+]
+```
+
+`topic` and `code` are optional. A topic can have only cards and no questions; it then appears in Qree but not in the games.
+
+`npm run dev` shows mistakes straight away, and the build fails on them: an `answer` with no matching option, an unknown topic, a duplicate question, option or card, a topic with no questions or cards, a misspelt field name.
 
 Editing a review never breaks past class quizzes: each student's questions are saved when they join.
 
@@ -80,6 +95,8 @@ Editing a review never breaks past class quizzes: each student's questions are s
 If a student's phone dies, they can't just join again under the same name (that stops others answering as them). Press **Let rejoin** next to their name and they can continue on another device. **Remove** deletes a player (e.g. a joke name).
 
 **Practice at home** (`/<review>/play/`). Students choose their own settings, with an explanation after every answer or at the end. It runs entirely in their browser: nothing is saved on the server.
+
+**Qree flash cards** (`/<review>/qree/`). For memorizing. Students read the front, answer in their head, flip the card, and mark it **I knew it** or **Not yet**. A card they don't know comes back three cards later, until every card is known. At the end they see the tricky cards and can study just those again. Keys: Space flips, ← / 1 not yet, → / 2 I knew it. Like practice, it runs in the browser and remembers where they were.
 
 Scoring: 100 points per correct answer.
 
@@ -153,6 +170,7 @@ Free plan: static pages don't count towards the Workers limits. A class quiz is 
 - `src/content/quizzes/*.json`: the reviews
 - `src/lib/schema.ts`: the JSON rules
 - `src/lib/game.ts`: shuffling and scoring (unit-tested)
+- `src/lib/cards.ts`: Qree decks and the "not yet" queue (unit-tested); `src/scripts/qree.ts`: its screens
 - `src/scripts/app.ts`: team game and practice screens
 - `src/scripts/join.ts`, `src/scripts/teacher.ts`, `src/scripts/dashboard.ts`: class quiz screens
 - `src/server/`: the class quiz API (`api.ts`), its logic (`classquiz.ts`), security helpers and the 30-day clean-up

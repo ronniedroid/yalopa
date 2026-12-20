@@ -91,14 +91,16 @@ export function mount() {
   // ---------- small helpers ----------
   const $ = <T extends HTMLElement>(sel: string) => app.querySelector<T>(sel);
   const playUrl = () => `${location.origin}/${id}/play/`;
+  const qreeUrl = () => `${location.origin}/${id}/qree/`;
   const header = (back: boolean) =>
     `${back ? '<a class="back" href="/">← All reviews</a>' : ''}<h1>${esc(quiz.title)}</h1>${quiz.subtitle ? `<p class="mut">${esc(quiz.subtitle)}</p>` : ''}`;
 
   // ---------- settings form ----------
-  const hasTopics = Object.keys(quiz.topics).length > 0;
+  // Topics with only flash cards (no questions) are left out of the games.
+  const gameTopics = Object.entries(quiz.topics).filter(([k]) => pool(quiz, k).length > 0);
   const topicField = () =>
-    hasTopics
-      ? `<label>Topics<select id="topic"><option value="${ALL}">All topics (${quiz.questions.length})</option>${Object.entries(quiz.topics)
+    gameTopics.length
+      ? `<label>Topics<select id="topic"><option value="${ALL}">All topics (${quiz.questions.length})</option>${gameTopics
           .map(([k, v]) => `<option value="${esc(k)}">${esc(v)} (${pool(quiz, k).length})</option>`)
           .join('')}</select></label>`
       : '';
@@ -140,7 +142,9 @@ export function mount() {
         <div class="card"><h2>Class quiz</h2><p>Students join with a code or QR code and answer on their own phones. You watch the results come in.</p><button data-act="class-setup">Set up quiz</button></div>
       </div>
       <div class="card"><h2>Practice at home</h2><p>Share this link. Students play alone and see an explanation after every answer. Nothing is saved.</p>
-        <div class="copy"><input id="practice-link" readonly value="${esc(link)}"><button class="alt" data-act="copy" data-target="#practice-link">Copy</button><button class="alt" data-act="qr" data-url="${esc(link)}" data-title="Practice at home">QR</button></div></div>`;
+        <div class="copy"><input id="practice-link" readonly value="${esc(link)}"><button class="alt" data-act="copy" data-target="#practice-link" aria-label="Copy practice link">Copy</button><button class="alt" data-act="qr" data-url="${esc(link)}" data-title="Practice at home" aria-label="QR code for practice">QR</button></div></div>
+      <div class="card"><h2>Qree flash cards</h2><p>For memorizing. Students flip through cards made from these questions${quiz.cards?.length ? ' and your key cards' : ''}; the ones they don't know come back until they do. Nothing is saved.</p>
+        <div class="copy"><input id="qree-link" readonly value="${esc(qreeUrl())}"><button class="alt" data-act="copy" data-target="#qree-link" aria-label="Copy Qree link">Copy</button><button class="alt" data-act="qr" data-url="${esc(qreeUrl())}" data-title="Qree flash cards" aria-label="QR code for Qree">QR</button></div></div>`;
   }
 
   function teamSetup() {
@@ -210,7 +214,8 @@ export function mount() {
     app.innerHTML = `${header(false)}${resume}<div class="card"><h2>Practice</h2><div class="row">
       <label>Your name<input id="name" autocomplete="name" maxlength="40" placeholder="Name"></label>${settingsFields()}</div>
       <label>Mode<select id="mode"><option value="review">Review: explanation after every answer</option><option value="quiz">Quiz: explanations at the end</option></select></label>
-      <button data-act="practice-start">Start</button></div>`;
+      <button data-act="practice-start">Start</button></div>
+      <p><a href="/${esc(id)}/qree/">Memorize with Qree flash cards →</a></p>`;
   }
 
   function startPractice() {

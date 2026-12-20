@@ -21,7 +21,8 @@
       "q": "Which of these is NOT an operating system?",
       "options": ["Bash", "Android", "Windows", "iOS"],
       "answer": 0,
-      "explain": "Bash is a shell. Android, Windows and iOS are operating systems."
+      "explain": "Bash is a shell. Android, Windows and iOS are operating systems.",
+      "card": false
     },
     {
       "topic": "unit-1",
@@ -35,7 +36,8 @@
       "q": "Which of these is a Linux distribution?",
       "options": ["Fedora", "Bash", "NTFS", "Android Studio"],
       "answer": 0,
-      "explain": "Fedora, Ubuntu, Debian, Arch Linux and openSUSE are distributions."
+      "explain": "Fedora, Ubuntu, Debian, Arch Linux and openSUSE are distributions.",
+      "card": false
     },
     {
       "topic": "unit-1",
@@ -49,7 +51,8 @@
       "q": "Which of these is a desktop environment for Linux?",
       "options": ["GNOME", "Debian", "Bash", "Arch Linux"],
       "answer": 0,
-      "explain": "GNOME and KDE are the most common Linux desktop environments."
+      "explain": "GNOME and KDE are the most common Linux desktop environments.",
+      "card": false
     },
     {
       "topic": "unit-1",
@@ -142,7 +145,8 @@
       "q": "Which of these can Bash do?",
       "options": ["Run scripts", "Replace the kernel", "Draw windows and icons", "Repair hardware"],
       "answer": 0,
-      "explain": "Bash executes commands, manages variables, connects commands and runs scripts."
+      "explain": "Bash executes commands, manages variables, connects commands and runs scripts.",
+      "card": false
     },
     {
       "topic": "unit-2",

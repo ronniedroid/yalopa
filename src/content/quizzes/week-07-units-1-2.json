@@ -153,7 +153,8 @@
       "q": "Which of these is NOT a sensor?",
       "options": ["Gyroscope", "Proximity sensor", "Magnetometer", "Bluetooth radio"],
       "answer": 3,
-      "explain": "Bluetooth is a wireless radio system, not a sensor."
+      "explain": "Bluetooth is a wireless radio system, not a sensor.",
+      "card": false
     },
     {
       "topic": "unit-2",

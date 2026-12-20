@@ -169,7 +169,8 @@
       "q": "Which is NOT one of the things a phone needs to do for a long-distance call?",
       "options": ["Charge its battery", "Connect to a nearby network", "Identify itself", "Find the destination"],
       "answer": 0,
-      "explain": "The list: connect, identify itself, send, find the destination, deliver, receive the response."
+      "explain": "The list: connect, identify itself, send, find the destination, deliver, receive the response.",
+      "card": false
     },
     {
       "topic": "networks",

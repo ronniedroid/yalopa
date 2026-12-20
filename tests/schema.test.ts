@@ -26,7 +26,7 @@ describe('quiz schema', () => {
     expect(errors(withQuestion({ options: ['x', 'x'] })).join()).toMatch(/two options have the same text/);
   });
   it('rejects topics with no questions', () => {
-    expect(errors({ ...base, topics: { a: 'A', b: 'B' } }).join()).toMatch(/topic "b" has no questions/);
+    expect(errors({ ...base, topics: { a: 'A', b: 'B' } }).join()).toMatch(/topic "b" has no questions or cards/);
   });
   it('rejects unknown fields, such as typos', () => {
     expect(errors(withQuestion({ explanation: 'oops' })).length).toBeGreaterThan(0);
@@ -38,5 +38,16 @@ describe('quiz schema', () => {
   });
   it('allows questions without a topic (mixed)', () => {
     expect(errors({ ...base, questions: [...base.questions, { q: 'Q2', options: ['x', 'y'], answer: 0, explain: 'E' }] })).toEqual([]);
+  });
+  it('accepts flash cards, including topics that only have cards', () => {
+    expect(errors({ ...base, topics: { a: 'A', words: 'Words' }, cards: [{ topic: 'words', front: 'F', back: 'B' }, { front: 'G', back: 'C', code: 'x' }] })).toEqual([]);
+    expect(errors(withQuestion({ card: false }))).toEqual([]);
+  });
+  it('rejects bad flash cards', () => {
+    expect(errors({ ...base, cards: [{ topic: 'b', front: 'F', back: 'B' }] }).join()).toMatch(/cards\.0\.topic: topic "b" is not one of: a/);
+    expect(errors({ ...base, cards: [{ front: 'F', back: 'B' }, { front: 'F', back: 'C' }] }).join()).toMatch(/same card as cards\[0\]/);
+    expect(errors({ ...base, cards: [{ front: 'F' }] }).length).toBeGreaterThan(0);
+    expect(errors({ ...base, cards: [{ front: 'F', back: 'B', answer: 'typo' }] }).length).toBeGreaterThan(0);
+    expect(errors(withQuestion({ card: true })).length).toBeGreaterThan(0);
   });
 });
